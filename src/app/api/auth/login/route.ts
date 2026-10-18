@@ -1,16 +1,9 @@
 import { NextResponse } from "next/server";
 import { setSessionCookie } from "@/lib/session";
-import { ApiError, apiFetch } from "@/lib/api";
+import { ApiError, apiFetch, IStandardApiResponse } from "@/lib/api";
 import { loginSchema } from "@/schema/auth";
 
-export type ApiEnvelope<T> = {
-  status: string;
-  data: T;
-  message: string;
-  timestamp: string;
-};
-
-type LoginResponse = ApiEnvelope<{
+type LoginResponse = IStandardApiResponse<{
   accessToken: string;
 }>;
 
@@ -29,6 +22,7 @@ export async function POST(request: Request) {
       method: "POST",
       body: JSON.stringify({ email, password }),
     });
+    if (!result || !result.data) throw Error("Fail to fetch from server");
 
     await setSessionCookie(result.data.accessToken);
 
