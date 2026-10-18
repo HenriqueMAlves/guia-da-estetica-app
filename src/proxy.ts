@@ -5,12 +5,12 @@ export function proxy(request: NextRequest) {
   const hasSession = Boolean(request.cookies.get(SESSION_COOKIE)?.value);
   const { pathname } = request.nextUrl;
 
-  if (pathname.startsWith("/dashboard") && !hasSession) {
-    return NextResponse.redirect(new URL("/login", request.url));
-  }
-
-  if (pathname === "/login" && hasSession) {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
+  const selectedRoute = appRoutes.find(
+    (route) =>
+      pathname.startsWith(route.path) && route.hasSession !== hasSession,
+  );
+  if (selectedRoute) {
+    return NextResponse.redirect(new URL(selectedRoute.sendTo, request.url));
   }
 
   return NextResponse.next();
@@ -19,3 +19,8 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: ["/dashboard/:path*", "/login"],
 };
+
+export const appRoutes = [
+  { path: "/dashboard", sendTo: "/login", hasSession: true },
+  { path: "/login", sendTo: "/dashboard", hasSession: false },
+];
