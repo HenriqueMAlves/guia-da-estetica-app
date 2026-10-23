@@ -1,19 +1,30 @@
 import { NextResponse } from "next/server";
 import { setSessionCookie } from "@/lib/session";
-import { ApiError, apiFetch } from "@/lib/api";
+import { ApiError, apiFetch, IStandardApiResponse } from "@/lib/api";
+import { loginSchema } from "@/schema/auth";
 
-type LoginResponse = { accessToken: string };
+type LoginResponse = IStandardApiResponse<{
+  accessToken: string;
+}>;
 
 export async function POST(request: Request) {
   try {
-    const { email, password } = await request.json();
+    const parsed = loginSchema.safeParse(await request.json());
+    if (!parsed.success) {
+      return NextResponse.json(
+        { message: parsed.error.issues[0].message },
+        { status: 400 },
+      );
+    }
+    const { email, password } = parsed.data;
 
-    const { accessToken } = await apiFetch<LoginResponse>("/auth/login", {
+    const result = await apiFetch<LoginResponse>("/auth/login", {
       method: "POST",
       body: JSON.stringify({ email, password }),
     });
+    if (!result || !result.data) throw Error("Fail to fetch from server");
 
-    await setSessionCookie(accessToken);
+    await setSessionCookie(result.data.accessToken);
 
     return NextResponse.json({ ok: true });
   } catch (error) {
