@@ -2,6 +2,7 @@
 
 import { locales, localeLabels, type Locale } from "@/i18n/config";
 import { useI18n } from "@/i18n/locale-provider";
+import { Button } from "@/components/ui/button";
 
 export function LanguageSwitcher() {
   const { locale, setLocale, translate } = useI18n();
@@ -13,19 +14,16 @@ export function LanguageSwitcher() {
       className="flex gap-1"
     >
       {locales.map((option: Locale) => (
-        <button
+        <Button
           key={option}
           type="button"
+          size="sm"
+          variant={locale === option ? "default" : "outline"}
           onClick={() => setLocale(option)}
           aria-pressed={locale === option}
-          className={
-            locale === option
-              ? "rounded bg-black px-2 py-1 text-white"
-              : "rounded border px-2 py-1"
-          }
         >
           {localeLabels[option]}
-        </button>
+        </Button>
       ))}
     </div>
   );
