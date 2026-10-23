@@ -1,9 +1,32 @@
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { LogoutButton } from "@/components/logout-button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { getTranslations } from "@/i18n/server";
+import { SettingsForm } from "./setting-form";
+import { Button } from "@/components/ui/button";
+import { logout } from "./actions";
 
 export default async function DashboardPage() {
   const { translate } = await getTranslations();
+
+  const settingsText = {
+    title: translate("dashboard.settings.title"),
+    name: translate("dashboard.settings.name"),
+    namePlaceholder: translate("dashboard.settings.namePlaceholder"),
+    role: translate("dashboard.settings.role"),
+    roles: {
+      viewer: translate("dashboard.settings.roles.viewer"),
+      editor: translate("dashboard.settings.roles.editor"),
+      admin: translate("dashboard.settings.roles.admin"),
+    },
+    active: translate("dashboard.settings.active"),
+    save: translate("dashboard.settings.save"),
+  };
 
   return (
     <main className="space-y-6 p-6">
@@ -13,20 +36,41 @@ export default async function DashboardPage() {
         </h1>
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
-          <LogoutButton />
+          <form action={logout}>
+            <Button variant="secondary" type="submit">
+              {translate("common.logout")}
+            </Button>
+          </form>
         </div>
       </header>
 
-      <p>{translate("dashboard.welcome", { name: "admin" })}</p>
-
       <section className="grid grid-cols-2 gap-4">
-        <div className="rounded border p-4">
-          <p className="text-sm">{translate("dashboard.stats.users")}</p>
-        </div>
-        <div className="rounded border p-4">
-          <p className="text-sm">{translate("dashboard.stats.sessions")}</p>
-        </div>
+        <Card>
+          <CardHeader>
+            <CardDescription>
+              {translate("dashboard.stats.users")}
+            </CardDescription>
+            <CardTitle>1.248</CardTitle>
+          </CardHeader>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardDescription>
+              {translate("dashboard.stats.sessions")}
+            </CardDescription>
+            <CardTitle>312</CardTitle>
+          </CardHeader>
+        </Card>
       </section>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>{translate("dashboard.settings.title")}</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <SettingsForm t={settingsText} />
+        </CardContent>
+      </Card>
     </main>
   );
 }

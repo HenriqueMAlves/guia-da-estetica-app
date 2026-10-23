@@ -15,5 +15,18 @@ export const en: Dictionary = {
       users: "Users",
       sessions: "Active sessions",
     },
+    settings: {
+      title: "Settings",
+      name: "Name",
+      namePlaceholder: "Your name",
+      role: "Role",
+      roles: {
+        viewer: "Viewer",
+        editor: "Editor",
+        admin: "Administrator",
+      },
+      active: "Active account",
+      save: "Save",
+    },
   },
 };
