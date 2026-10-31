@@ -8,6 +8,9 @@ export const es: Dictionary = {
   language: {
     label: "Idioma",
   },
+  theme: {
+    toggle: "Cambiar tema",
+  },
   dashboard: {
     title: "Panel",
     welcome: "Hola, {name}",
