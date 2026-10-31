@@ -10,6 +10,8 @@ import { getTranslations } from "@/i18n/server";
 import { SettingsForm } from "./setting-form";
 import { Button } from "@/components/ui/button";
 import { logout } from "./actions";
+import { ThemePreview } from "./theme-preview";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export default async function DashboardPage() {
   const { translate } = await getTranslations();
@@ -35,6 +37,7 @@ export default async function DashboardPage() {
           {translate("dashboard.title")}
         </h1>
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <LanguageSwitcher />
           <form action={logout}>
             <Button variant="secondary" type="submit">
@@ -71,6 +74,8 @@ export default async function DashboardPage() {
           <SettingsForm t={settingsText} />
         </CardContent>
       </Card>
+
+      <ThemePreview />
     </main>
   );
 }
