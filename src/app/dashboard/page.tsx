@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { logout } from "./actions";
 import { ThemePreview } from "./theme-preview";
 import { ThemeToggle } from "@/components/theme-toggle";
+import SideMenuComponent from "@/components/side-menu-component";
 
 export default async function DashboardPage() {
   const { translate } = await getTranslations();
@@ -33,14 +34,15 @@ export default async function DashboardPage() {
   return (
     <main className="space-y-6 p-6">
       <header className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">
+        <SideMenuComponent />
+        <h1 className="text-2xl font-semibold pl-20">
           {translate("dashboard.title")}
         </h1>
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <LanguageSwitcher />
           <form action={logout}>
-            <Button variant="secondary" type="submit">
+            <Button variant="ghost" type="submit">
               {translate("common.logout")}
             </Button>
           </form>
