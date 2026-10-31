@@ -2,29 +2,35 @@
 
 import { locales, localeLabels, type Locale } from "@/i18n/config";
 import { useI18n } from "@/i18n/locale-provider";
-import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 export function LanguageSwitcher() {
   const { locale, setLocale, translate } = useI18n();
 
   return (
-    <div
-      role="group"
-      aria-label={translate("language.label")}
-      className="flex gap-1"
+    <Select
+      value={locale}
+      onValueChange={(value) => setLocale(value as Locale)}
     >
-      {locales.map((option: Locale) => (
-        <Button
-          key={option}
-          type="button"
-          size="sm"
-          variant={locale === option ? "default" : "outline"}
-          onClick={() => setLocale(option)}
-          aria-pressed={locale === option}
-        >
-          {localeLabels[option]}
-        </Button>
-      ))}
-    </div>
+      <SelectTrigger aria-label={translate("language.label")} className="w-15">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent
+        position="popper"
+        className="min-w-[var(--radix-select-trigger-width)]"
+      >
+        {locales.map((option: Locale) => (
+          <SelectItem key={option} value={option}>
+            {localeLabels[option]}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   );
 }
