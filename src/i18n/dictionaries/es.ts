@@ -11,6 +11,17 @@ export const es: Dictionary = {
   theme: {
     toggle: "Cambiar tema",
   },
+  auth: {
+    login: {
+      title: "Iniciar sesión",
+      description: "Accede a tu cuenta para continuar",
+      email: "Correo electrónico",
+      emailPlaceholder: "usuario@email.com",
+      password: "Contraseña",
+      submit: "Iniciar sesión",
+      invalid: "Correo o contraseña inválidos.",
+    },
+  },
   dashboard: {
     title: "Panel",
     welcome: "Hola, {name}",

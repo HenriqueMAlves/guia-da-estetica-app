@@ -52,7 +52,7 @@
   --background: #f1f1f1;
   --foreground: #131e37;
   --card: #eeefff;
-  --card-foreground: #bb7711;
+  --card-foreground: #131e37;
   --popover: #ffffff;
   --popover-foreground: #131e37;
 
@@ -139,13 +139,15 @@
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-  html {
-    @apply font-sans;
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: var(--foreground);
+    -webkit-box-shadow: 0 0 0 1000px var(--background) inset;
+    box-shadow: 0 0 0 1000px var(--background) inset;
+    caret-color: var(--foreground);
+    transition: background-color 5000s ease-in-out 0s;
   }
 }
