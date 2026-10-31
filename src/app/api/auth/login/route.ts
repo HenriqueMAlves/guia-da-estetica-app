@@ -7,7 +7,7 @@ type LoginResponse = IStandardApiResponse<{
   accessToken: string;
 }>;
 
-export async function POST(request: Request) {
+export async function loginPost(request: Request) {
   try {
     const parsed = loginSchema.safeParse(await request.json());
     if (!parsed.success) {

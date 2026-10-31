@@ -9,6 +9,17 @@ export const pt = {
   theme: {
     toggle: "Alternar tema",
   },
+  auth: {
+    login: {
+      title: "Entrar",
+      description: "Acesse sua conta para continuar",
+      email: "E-mail",
+      emailPlaceholder: "usuario@email.com",
+      password: "Senha",
+      submit: "Entrar",
+      invalid: "E-mail ou senha inválidos.",
+    },
+  },
   dashboard: {
     title: "Painel",
     welcome: "Olá, {name}",
