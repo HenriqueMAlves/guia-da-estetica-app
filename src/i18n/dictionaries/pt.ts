@@ -9,6 +9,11 @@ export const pt = {
   theme: {
     toggle: "Alternar tema",
   },
+  sidebar: {
+    title: "Guia da Estética",
+    open: "Abrir menu",
+    close: "Fechar menu",
+  },
   auth: {
     login: {
       title: "Entrar",
@@ -21,7 +26,7 @@ export const pt = {
     },
   },
   dashboard: {
-    title: "Painel",
+    title: "Dashboard",
     welcome: "Olá, {name}",
     stats: {
       users: "Usuários",

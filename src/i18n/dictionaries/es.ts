@@ -11,6 +11,11 @@ export const es: Dictionary = {
   theme: {
     toggle: "Cambiar tema",
   },
+  sidebar: {
+    title: "Menú",
+    open: "Abrir menú",
+    close: "Cerrar menú",
+  },
   auth: {
     login: {
       title: "Iniciar sesión",
