@@ -5,17 +5,23 @@ import { getLocale } from "@/i18n/server";
 import type { Locale } from "@/i18n/config";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
+import { ThemeProvider } from "next-themes";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
-
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html className={cn("font-sans", geist.variable)}>
+    <html className={cn("font-sans", geist.variable)} suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
-        <Suspense fallback={null}>
-          <LocalizedShell>{children}</LocalizedShell>
-        </Suspense>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem={false}
+        >
+          <Suspense fallback={null}>
+            <LocalizedShell>{children}</LocalizedShell>
+          </Suspense>
+        </ThemeProvider>
       </body>
     </html>
   );

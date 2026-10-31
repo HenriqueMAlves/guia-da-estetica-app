@@ -6,6 +6,9 @@ export const pt = {
   language: {
     label: "Idioma",
   },
+  theme: {
+    toggle: "Alternar tema",
+  },
   dashboard: {
     title: "Painel",
     welcome: "Olá, {name}",
