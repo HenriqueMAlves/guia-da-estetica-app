@@ -48,4 +48,11 @@ export const en: Dictionary = {
       save: "Save",
     },
   },
+  workout: {
+    title: "Workout",
+    displayList: "Display list",
+    displayCarousel: "Display carousel",
+    newSheet: "New Workout Sheet",
+    deleteSelectedSheets: "Delete selected sheets",
+  },
 };

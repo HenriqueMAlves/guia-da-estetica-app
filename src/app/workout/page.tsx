@@ -1,0 +1,49 @@
+import { getTranslations } from "@/i18n/server";
+import { logout } from "./actions";
+import DefaultHeader from "@/components/default-header";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import ButtonListCarroussel from "./button-list-carroussel";
+import { Plus, Trash2 } from "lucide-react";
+import CarouselWorkout from "./carousel-workout";
+
+export default async function WorkoutPage() {
+  const { translate } = await getTranslations();
+
+  const listCarrousselText = {
+    displayList: translate("workout.displayList"),
+    displayCarousel: translate("workout.displayCarousel"),
+  };
+
+  return (
+    <main className="flex min-h-screen flex-col space-y-6 p-6">
+      <header className="flex items-center justify-between">
+        <DefaultHeader
+          logout={logout}
+          logoutPlaceholder={translate("common.logout")}
+          title={translate("workout.title")}
+        />
+      </header>
+
+      <Card>
+        <div className="flex gap-2 pl-2 overflow-x-auto">
+          <ButtonListCarroussel listCarrousselText={listCarrousselText} />
+          <Button variant={"default"}>
+            <Plus className="size-4" />
+            {translate("workout.newSheet")}
+          </Button>
+          <Button variant={"destructive"}>
+            <Trash2 className="size-4" />
+            {translate("workout.deleteSelectedSheets")}
+          </Button>
+        </div>
+      </Card>
+
+      <Card className="flex-1">
+        <div className="flex-1">
+          <CarouselWorkout />
+        </div>
+      </Card>
+    </main>
+  );
+}

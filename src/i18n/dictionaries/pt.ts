@@ -46,6 +46,13 @@ export const pt = {
       save: "Salvar",
     },
   },
+  workout: {
+    title: "Treino",
+    displayList: "Exibir lista",
+    displayCarousel: "Exibir carrossel",
+    newSheet: "Nova Folha de Treino",
+    deleteSelectedSheets: "Excluir Folhas selecionadas",
+  },
 };
 
 export type Dictionary = typeof pt;
