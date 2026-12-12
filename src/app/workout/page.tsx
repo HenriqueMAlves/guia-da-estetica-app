@@ -6,9 +6,17 @@ import { Button } from "@/components/ui/button";
 import ButtonListCarroussel from "./button-list-carroussel";
 import { Plus, Trash2 } from "lucide-react";
 import CarouselWorkout from "./carousel-workout";
+import ListWorkout from "./list-workout";
 
-export default async function WorkoutPage() {
+export const instant = false;
+
+export default async function WorkoutPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ view?: string }>;
+}) {
   const { translate } = await getTranslations();
+  const isCarousel = (await searchParams).view !== "list";
 
   const listCarrousselText = {
     displayList: translate("workout.displayList"),
@@ -41,7 +49,7 @@ export default async function WorkoutPage() {
 
       <Card className="flex-1">
         <div className="flex-1">
-          <CarouselWorkout />
+          {isCarousel ? <CarouselWorkout /> : <ListWorkout />}
         </div>
       </Card>
     </main>

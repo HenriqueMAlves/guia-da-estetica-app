@@ -14,7 +14,6 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { useState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { exercicios, folhas } from "./conts";
 import {
@@ -31,9 +30,6 @@ type Props = {
 };
 
 export default function CarouselWorkout(props: Props) {
-  const [modoLista, setModoLista] = useState(true);
-  console.log(exercicios);
-
   return (
     <>
       <div className="flex pl-[5%] h-[calc(100vh-15rem)]">
