@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { Exercise } from "./exercise";
 
 export type DailyWorkout = {
@@ -11,3 +12,12 @@ export type DailyWorkout = {
   userId: string;
   exercises: Exercise[];
 };
+
+export const dailyWorkoutSchema = z.object({
+  title: z.string().trim().min(1, "Title is required"),
+  weekday: z.string().trim().min(1, "Weekday is required"),
+  observation: z.string().trim().optional(),
+  active: z.boolean().default(true),
+});
+
+export type DailyWorkoutInput = z.infer<typeof dailyWorkoutSchema>;
