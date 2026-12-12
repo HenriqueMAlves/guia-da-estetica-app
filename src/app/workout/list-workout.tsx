@@ -1,22 +1,26 @@
 "use client";
 
 import { Checkbox } from "@/components/ui/checkbox";
-import { folhas } from "./conts";
+import { DailyWorkout } from "@/schema/workout";
 
-export default function ListWorkout() {
+export default function ListWorkout({
+  workouts,
+}: {
+  workouts: DailyWorkout[];
+}) {
   return (
     <div className="flex h-[calc(100vh-15rem)] flex-col overflow-y-auto px-4">
-      {folhas.map((folha) => (
+      {workouts.map((sheet) => (
         <div
-          key={folha.id}
+          key={sheet.id}
           className="flex items-center gap-3 border-b-2 border-solid border-primary px-1 py-3 hover:bg-secondary-foreground"
         >
-          <Checkbox className="rounded-full size-5" id={folha.id} />
-          <div className="text-xl font-bold">{folha.title}</div>
+          <Checkbox className="rounded-full size-5" id={sheet.id} />
+          <div className="text-xl font-bold">{sheet.title}</div>
           <div>|</div>
-          <div className="font-bold text-muted-foreground">{folha.weekday}</div>
+          <div className="font-bold text-muted-foreground">{sheet.weekday}</div>
           <div>|</div>
-          <div className="text-muted-foreground">{folha.observation}</div>
+          <div className="text-muted-foreground">{sheet.observation}</div>
         </div>
       ))}
     </div>

@@ -15,7 +15,8 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Checkbox } from "@/components/ui/checkbox";
-import { exercicios, folhas } from "./conts";
+import { Exercise } from "@/schema/exercise";
+import { DailyWorkout } from "@/schema/workout";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -26,25 +27,21 @@ import { Button } from "@/components/ui/button";
 import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 
 type Props = {
-  nothing?: any;
+  workouts: DailyWorkout[];
 };
 
-export default function CarouselWorkout(props: Props) {
+export default function CarouselWorkout({ workouts }: Props) {
   return (
     <>
       <div className="flex pl-[5%] h-[calc(100vh-15rem)]">
         <Carousel className="h-full w-[94%] items-center">
           <CarouselContent className="h-full">
-            {folhas.map((folha) => (
-              <CarouselItem key={folha.id}>
+            {workouts.map((sheet) => (
+              <CarouselItem key={sheet.id}>
                 <Card className="h-[calc(100vh-15rem)] p-6 bg-(--card-contrast)">
-                  <CardHeaderCarousel folha={folha} />
+                  <CardHeaderCarousel sheet={sheet} />
 
-                  <CardContentCarousel
-                    exercises={exercicios.filter(
-                      (execise) => execise.workout_id === folha.id,
-                    )}
-                  />
+                  <CardContentCarousel exercises={sheet.exercises} />
                 </Card>
               </CarouselItem>
             ))}
@@ -57,19 +54,19 @@ export default function CarouselWorkout(props: Props) {
   );
 }
 
-export function CardHeaderCarousel({ folha }: { folha: any }) {
+export function CardHeaderCarousel({ sheet }: { sheet: DailyWorkout }) {
   return (
     <>
       <CardHeader>
         <div className="flex row-auto gap-2 items-center">
-          <Checkbox className="rounded-full size-5" id={folha.id} />
-          <CardTitle className="text-5xl">{folha.title}</CardTitle>
+          <Checkbox className="rounded-full size-5" id={sheet.id} />
+          <CardTitle className="text-5xl">{sheet.title}</CardTitle>
         </div>
         <CardDescription>
           <div className="flex line gap-5 items-center">
-            <div className="text-3xl">{folha.weekday}</div>
+            <div className="text-3xl">{sheet.weekday}</div>
             <div>|</div>
-            <div>{folha.observation}</div>
+            <div>{sheet.observation}</div>
           </div>
         </CardDescription>
       </CardHeader>
@@ -77,11 +74,11 @@ export function CardHeaderCarousel({ folha }: { folha: any }) {
   );
 }
 
-export function CardContentCarousel({ exercises }: { exercises: any[] }) {
+export function CardContentCarousel({ exercises }: { exercises: Exercise[] }) {
   return (
     <CardContent>
       <div className="grid w-full grid-cols-[auto_auto_auto_auto_auto_auto_auto_auto_1fr_auto] gap-x-3">
-        {exercises.map((exercise: any) => (
+        {exercises.map((exercise) => (
           <div
             key={exercise.id}
             className="group col-span-full grid h-10 grid-cols-subgrid items-center border-b-2 border-solid border-primary px-1 hover:bg-accent"
@@ -111,7 +108,7 @@ export function CardContentCarousel({ exercises }: { exercises: any[] }) {
               |
             </div>
             <div className="font-bold text-muted-foreground group-hover:text-popover-foreground">
-              {exercise.restTime}
+              {exercise.rest_time}
             </div>
             <OptionsLineCarousel exercise={exercise} />
           </div>
@@ -121,7 +118,7 @@ export function CardContentCarousel({ exercises }: { exercises: any[] }) {
   );
 }
 
-export function OptionsLineCarousel({ exercise }: { exercise: any }) {
+export function OptionsLineCarousel({ exercise }: { exercise: Exercise }) {
   return (
     <div className="flex justify-end">
       <DropdownMenu>

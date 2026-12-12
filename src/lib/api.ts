@@ -28,11 +28,11 @@ export type ApiQueryParams = {
     orderBy?: Record<string, any>;
     select?: Record<string, any>;
     include?: Record<string, any>;
-    omit: Record<string, any>;
-    distinct: Record<string, any>;
-    cursor: Record<string, any>;
-    take: Record<string, any>;
-    skip: Record<string, any>;
+    omit?: Record<string, any>;
+    distinct?: Record<string, any>;
+    cursor?: Record<string, any>;
+    take?: Record<string, any>;
+    skip?: Record<string, any>;
   };
 };
 

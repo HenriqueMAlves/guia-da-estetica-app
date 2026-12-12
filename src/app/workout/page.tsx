@@ -1,5 +1,5 @@
 import { getTranslations } from "@/i18n/server";
-import { logout } from "./actions";
+import { getWorkoutByUserId, logout } from "./actions";
 import DefaultHeader from "@/components/default-header";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -22,6 +22,8 @@ export default async function WorkoutPage({
     displayList: translate("workout.displayList"),
     displayCarousel: translate("workout.displayCarousel"),
   };
+
+  const workouts = await getWorkoutByUserId();
 
   return (
     <main className="flex min-h-screen flex-col space-y-6 p-6">
@@ -49,7 +51,11 @@ export default async function WorkoutPage({
 
       <Card className="flex-1">
         <div className="flex-1">
-          {isCarousel ? <CarouselWorkout /> : <ListWorkout />}
+          {isCarousel ? (
+            <CarouselWorkout workouts={workouts} />
+          ) : (
+            <ListWorkout workouts={workouts} />
+          )}
         </div>
       </Card>
     </main>
