@@ -18,6 +18,7 @@ export const dailyWorkoutSchema = z.object({
   weekday: z.string().trim().min(1, "Weekday is required"),
   observation: z.string().trim().optional(),
   active: z.boolean().default(true),
+  userId: z.string().trim().min(1, "User ID is required"),
 });
 
 export type DailyWorkoutInput = z.infer<typeof dailyWorkoutSchema>;

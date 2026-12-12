@@ -54,5 +54,23 @@ export const en: Dictionary = {
     displayCarousel: "Display carousel",
     newSheet: "New Workout Sheet",
     deleteSelectedSheets: "Delete selected sheets",
+    form: {
+      description: "Fill in the details of the new workout sheet.",
+      title: "Title",
+      weekday: "Weekday",
+      weekdayPlaceholder: "Select the day",
+      observation: "Observation",
+      save: "Save",
+      discard: "Discard",
+    },
+    weekdays: {
+      dom: "Sunday",
+      seg: "Monday",
+      ter: "Tuesday",
+      qua: "Wednesday",
+      qui: "Thursday",
+      sex: "Friday",
+      sab: "Saturday",
+    },
   },
 };

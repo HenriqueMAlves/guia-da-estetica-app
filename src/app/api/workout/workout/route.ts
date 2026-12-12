@@ -1,11 +1,5 @@
-import {
-  ApiError,
-  apiFetch,
-  ApiQueryParams,
-  IStandardApiResponse,
-} from "@/lib/api";
-import { DailyWorkout, dailyWorkoutSchema } from "@/schema/workout";
-import { NextResponse } from "next/server";
+import { apiFetch, ApiQueryParams, IStandardApiResponse } from "@/lib/api";
+import { DailyWorkout, DailyWorkoutInput } from "@/schema/workout";
 
 type WorkoutResponse = IStandardApiResponse<DailyWorkout[]>;
 
@@ -16,23 +10,18 @@ export async function workoutGet(token: string, query?: ApiQueryParams) {
     query,
   });
 
-  return result.data ?? [];
+  return result;
 }
 
-export async function workoutCreate(token: string, workout: DailyWorkout) {
-  const parsed = dailyWorkoutSchema.safeParse(await workout);
-  if (!parsed.success) {
-    return NextResponse.json(
-      { message: parsed.error.issues[0].message },
-      { status: 400 },
-    );
-  }
+export async function workoutCreate(token: string, workout: DailyWorkoutInput) {
+  const result = await apiFetch<IStandardApiResponse<DailyWorkout>>(
+    "/daily-workout",
+    {
+      method: "POST",
+      token,
+      body: JSON.stringify(workout),
+    },
+  );
 
-  const result = await apiFetch<WorkoutResponse>("/daily-workout", {
-    method: "POST",
-    token,
-    body: JSON.stringify(workout),
-  });
-
-  return result.data ?? [];
+  return result;
 }

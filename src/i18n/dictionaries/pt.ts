@@ -52,6 +52,24 @@ export const pt = {
     displayCarousel: "Exibir carrossel",
     newSheet: "Nova Folha de Treino",
     deleteSelectedSheets: "Excluir Folhas selecionadas",
+    form: {
+      description: "Preencha os dados da nova folha de treino.",
+      title: "Título",
+      weekday: "Dia da semana",
+      weekdayPlaceholder: "Selecione o dia",
+      observation: "Observação",
+      save: "Salvar",
+      discard: "Descartar",
+    },
+    weekdays: {
+      dom: "Domingo",
+      seg: "Segunda",
+      ter: "Terça",
+      qua: "Quarta",
+      qui: "Quinta",
+      sex: "Sexta",
+      sab: "Sábado",
+    },
   },
 };
 
