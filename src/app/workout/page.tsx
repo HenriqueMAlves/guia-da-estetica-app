@@ -3,10 +3,10 @@ import { getWorkoutByUserId, logout } from "./actions";
 import DefaultHeader from "@/components/default-header";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import ButtonListCarroussel from "./button-list-carroussel";
+import ButtonListCarousel from "./_components/button-list-carousel";
 import { Plus, Trash2 } from "lucide-react";
-import CarouselWorkout from "./carousel-workout";
-import ListWorkout from "./list-workout";
+import CarouselWorkout from "./_components/carousel-workout";
+import ListWorkout from "./_components/list-workout";
 
 export const instant = false;
 
@@ -18,7 +18,7 @@ export default async function WorkoutPage({
   const { translate } = await getTranslations();
   const isCarousel = (await searchParams).view !== "list";
 
-  const listCarrousselText = {
+  const listCarouselText = {
     displayList: translate("workout.displayList"),
     displayCarousel: translate("workout.displayCarousel"),
   };
@@ -37,7 +37,7 @@ export default async function WorkoutPage({
 
       <Card>
         <div className="flex gap-2 pl-2 overflow-x-auto">
-          <ButtonListCarroussel listCarrousselText={listCarrousselText} />
+          <ButtonListCarousel listCarouselText={listCarouselText} />
           <Button variant={"default"}>
             <Plus className="size-4" />
             {translate("workout.newSheet")}
