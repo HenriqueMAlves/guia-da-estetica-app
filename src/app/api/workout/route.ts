@@ -25,3 +25,15 @@ export async function workoutCreate(token: string, workout: DailyWorkoutInput) {
 
   return result;
 }
+
+export async function workoutDelete(token: string, workoutId: string) {
+  const result = await apiFetch<IStandardApiResponse<DailyWorkout>>(
+    `/daily-workout/${workoutId}`,
+    {
+      method: "DELETE",
+      token,
+    },
+  );
+
+  return result;
+}
