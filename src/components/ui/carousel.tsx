@@ -79,6 +79,8 @@ function Carousel({
     (event: React.KeyboardEvent<HTMLDivElement>) => {
       if (event.target instanceof HTMLInputElement) return;
 
+      if (!event.currentTarget.contains(event.target as Node)) return;
+
       if (event.key === "ArrowLeft") {
         event.preventDefault();
         scrollPrev();

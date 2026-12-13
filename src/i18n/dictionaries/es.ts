@@ -62,6 +62,11 @@ export const es: Dictionary = {
       observation: "Observación",
       save: "Guardar",
       discard: "Descartar",
+      error: "No fue posible guardar la hoja de entrenamiento. Inténtalo de nuevo.",
+    },
+    editSheet: {
+      title: "Editar hoja de entrenamiento",
+      description: "Modifica los datos de la hoja de entrenamiento.",
     },
     columns: {
       name: "Ejercicio",

@@ -62,6 +62,11 @@ export const en: Dictionary = {
       observation: "Observation",
       save: "Save",
       discard: "Discard",
+      error: "Could not save the workout sheet. Please try again.",
+    },
+    editSheet: {
+      title: "Edit workout sheet",
+      description: "Change the workout sheet data.",
     },
     columns: {
       name: "Exercise",

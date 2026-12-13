@@ -60,6 +60,11 @@ export const pt = {
       observation: "Observação",
       save: "Salvar",
       discard: "Descartar",
+      error: "Não foi possível salvar a folha de treino. Tente novamente.",
+    },
+    editSheet: {
+      title: "Editar folha de treino",
+      description: "Altere os dados da folha de treino.",
     },
     columns: {
       name: "Exercício",

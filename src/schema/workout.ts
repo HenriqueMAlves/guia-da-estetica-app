@@ -22,3 +22,13 @@ export const dailyWorkoutSchema = z.object({
 });
 
 export type DailyWorkoutInput = z.infer<typeof dailyWorkoutSchema>;
+
+export const dailyWorkoutUpdateSchema = dailyWorkoutSchema.omit({
+  active: true,
+  userId: true,
+});
+
+export type DailyWorkoutUpdateInput = Pick<
+  DailyWorkout,
+  "title" | "weekday" | "observation"
+>;

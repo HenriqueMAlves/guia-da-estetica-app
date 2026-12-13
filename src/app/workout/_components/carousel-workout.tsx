@@ -3,6 +3,7 @@
 import { Fragment, useState, useTransition } from "react";
 import {
   Card,
+  CardAction,
   CardContent,
   CardDescription,
   CardHeader,
@@ -19,6 +20,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { useI18n } from "@/i18n/locale-provider";
 import { Exercise } from "@/schema/exercise";
 import { DailyWorkout } from "@/schema/workout";
+import EditWorkoutDialog from "./edit-workout-dialog";
 import WeekdayLabel from "./weekday-label";
 import NewExerciseDialog from "../_exercise/new-exercise-dialog";
 import EditExerciseDialog from "../_exercise/edit-exercise-dialog";
@@ -102,6 +104,9 @@ export function CardHeaderCarousel({
             <div>{sheet.observation}</div>
           </div>
         </CardDescription>
+        <CardAction>
+          <EditWorkoutDialog workout={sheet} />
+        </CardAction>
       </CardHeader>
     </>
   );

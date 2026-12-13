@@ -2,6 +2,7 @@
 
 import { Checkbox } from "@/components/ui/checkbox";
 import { DailyWorkout } from "@/schema/workout";
+import EditWorkoutDialog from "./edit-workout-dialog";
 import WeekdayLabel from "./weekday-label";
 
 export default function ListWorkout({
@@ -33,6 +34,9 @@ export default function ListWorkout({
           </div>
           <div>|</div>
           <div className="text-muted-foreground">{sheet.observation}</div>
+          <div className="ml-auto">
+            <EditWorkoutDialog workout={sheet} />
+          </div>
         </div>
       ))}
     </div>

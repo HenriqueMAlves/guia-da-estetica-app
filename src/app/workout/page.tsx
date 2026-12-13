@@ -8,8 +8,6 @@ import WorkoutBoard from "./_components/workout-board";
 
 export const instant = false;
 
-const WEEKDAYS = ["seg", "ter", "qua", "qui", "sex", "sab", "dom"] as const;
-
 export default async function WorkoutPage({
   searchParams,
 }: {
@@ -21,21 +19,6 @@ export default async function WorkoutPage({
   const listCarouselText = {
     displayList: translate("workout.displayList"),
     displayCarousel: translate("workout.displayCarousel"),
-  };
-
-  const newWorkoutLabels = {
-    trigger: translate("workout.newSheet"),
-    description: translate("workout.form.description"),
-    title: translate("workout.form.title"),
-    weekday: translate("workout.form.weekday"),
-    weekdayPlaceholder: translate("workout.form.weekdayPlaceholder"),
-    observation: translate("workout.form.observation"),
-    save: translate("workout.form.save"),
-    discard: translate("workout.form.discard"),
-    weekdays: WEEKDAYS.map((value) => ({
-      value,
-      label: translate(`workout.weekdays.${value}`),
-    })),
   };
 
   const workoutsResponse = await getWorkoutByUserId();
@@ -65,7 +48,7 @@ export default async function WorkoutPage({
           toolbar={
             <>
               <ButtonListCarousel listCarouselText={listCarouselText} />
-              <NewWorkoutDialog labels={newWorkoutLabels} />
+              <NewWorkoutDialog />
             </>
           }
         />

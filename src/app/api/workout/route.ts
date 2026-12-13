@@ -1,5 +1,9 @@
 import { apiFetch, ApiQueryParams, IStandardApiResponse } from "@/lib/api";
-import { DailyWorkout, DailyWorkoutInput } from "@/schema/workout";
+import {
+  DailyWorkout,
+  DailyWorkoutInput,
+  DailyWorkoutUpdateInput,
+} from "@/schema/workout";
 
 type WorkoutResponse = IStandardApiResponse<DailyWorkout[]>;
 
@@ -18,6 +22,23 @@ export async function workoutCreate(token: string, workout: DailyWorkoutInput) {
     "/daily-workout",
     {
       method: "POST",
+      token,
+      body: JSON.stringify(workout),
+    },
+  );
+
+  return result;
+}
+
+export async function workoutUpdate(
+  token: string,
+  workoutId: string,
+  workout: DailyWorkoutUpdateInput,
+) {
+  const result = await apiFetch<IStandardApiResponse<DailyWorkout>>(
+    `/daily-workout/${workoutId}`,
+    {
+      method: "PATCH",
       token,
       body: JSON.stringify(workout),
     },
