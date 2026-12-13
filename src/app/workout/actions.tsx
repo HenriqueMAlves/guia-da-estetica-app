@@ -4,7 +4,8 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { refresh } from "next/cache";
 import { z } from "zod";
-import { ApiError, IStandardApiResponse } from "@/lib/api";
+import { ApiError, IStandardApiResponse, toErrorResponse } from "@/lib/api";
+import { requireSession } from "@/lib/session";
 import { DailyWorkout, dailyWorkoutSchema } from "@/schema/workout";
 import { workoutCreate, workoutDelete, workoutGet } from "../api/workout/route";
 
@@ -15,27 +16,18 @@ export async function logout() {
   redirect("/login");
 }
 
-async function getSession() {
-  const token = (await cookies()).get("access_token")?.value;
-  if (!token) redirect("/login");
-
-  const { sub: userId } = JSON.parse(
-    Buffer.from(token.split(".")[1], "base64url").toString(),
-  ) as { sub: string };
-
-  return { token, userId };
-}
-
 export async function getWorkoutByUserId(): Promise<
   IStandardApiResponse<DailyWorkout[]>
 > {
-  const { token, userId } = await getSession();
+  const { token, userId } = await requireSession();
 
   try {
     return await workoutGet(token, {
       filter: {
         where: { userId, active: true },
-        include: { exercises: { where: { active: true } } },
+        include: {
+          exercises: { where: { active: true }, orderBy: { createdAt: "asc" } },
+        },
       },
     });
   } catch (error) {
@@ -48,7 +40,7 @@ export async function createWorkout(
   _prev: CreateWorkoutState,
   formData: FormData,
 ): Promise<CreateWorkoutState> {
-  const { token, userId } = await getSession();
+  const { token, userId } = await requireSession();
 
   const parsed = dailyWorkoutSchema.safeParse({
     title: formData.get("title"),
@@ -78,7 +70,7 @@ export async function createWorkout(
 export async function deleteWorkoutList(
   idList: string[],
 ): Promise<IStandardApiResponse<DailyWorkout[]>> {
-  const { token } = await getSession();
+  const { token } = await requireSession();
 
   try {
     const responses = await Promise.all(
@@ -97,14 +89,4 @@ export async function deleteWorkoutList(
     if (error instanceof ApiError) return toErrorResponse(error);
     throw error;
   }
-}
-
-function toErrorResponse<T>(error: ApiError): IStandardApiResponse<T> {
-  return (
-    (error.details as IStandardApiResponse<T> | undefined) ?? {
-      status: "error",
-      message: error.message,
-      timestamp: new Date().toISOString(),
-    }
-  );
 }

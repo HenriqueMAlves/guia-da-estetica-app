@@ -76,6 +76,16 @@ export async function apiFetch<T>(
   return body as T;
 }
 
+export function toErrorResponse<T>(error: ApiError): IStandardApiResponse<T> {
+  return (
+    (error.details as IStandardApiResponse<T> | undefined) ?? {
+      status: "error",
+      message: error.message,
+      timestamp: new Date().toISOString(),
+    }
+  );
+}
+
 async function parseBody(response: Response): Promise<unknown> {
   if (response.status === 204) return undefined;
 
