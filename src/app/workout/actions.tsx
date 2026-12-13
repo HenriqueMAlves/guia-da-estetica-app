@@ -6,7 +6,7 @@ import { refresh } from "next/cache";
 import { z } from "zod";
 import { ApiError, IStandardApiResponse } from "@/lib/api";
 import { DailyWorkout, dailyWorkoutSchema } from "@/schema/workout";
-import { workoutCreate, workoutGet } from "../api/workout/workout/route";
+import { workoutCreate, workoutDelete, workoutGet } from "../api/workout/route";
 
 export type CreateWorkoutState = IStandardApiResponse<DailyWorkout> | null;
 
@@ -70,6 +70,30 @@ export async function createWorkout(
     refresh();
     return response;
   } catch (error) {
+    if (error instanceof ApiError) return toErrorResponse(error);
+    throw error;
+  }
+}
+
+export async function deleteWorkoutList(
+  idList: string[],
+): Promise<IStandardApiResponse<DailyWorkout[]>> {
+  const { token } = await getSession();
+
+  try {
+    const responses = await Promise.all(
+      idList.map((workoutId) => workoutDelete(token, workoutId)),
+    );
+
+    refresh();
+    return {
+      status: "success",
+      data: responses.flatMap((response) => response.data ?? []),
+      message: "Workouts deleted successfully",
+      timestamp: new Date().toISOString(),
+    };
+  } catch (error) {
+    refresh();
     if (error instanceof ApiError) return toErrorResponse(error);
     throw error;
   }
