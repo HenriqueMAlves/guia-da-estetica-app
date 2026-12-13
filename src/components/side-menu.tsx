@@ -58,7 +58,8 @@ export function SideMenu({ items }: Props) {
 
           <nav className="flex flex-1 flex-col gap-1 overflow-y-auto p-3">
             {items.map((item) => {
-              const active = pathname === item.href;
+              const active =
+                pathname === item.href || pathname.startsWith(`${item.href}/`);
 
               return (
                 <DialogPrimitive.Close key={item.href} asChild>

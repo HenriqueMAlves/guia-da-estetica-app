@@ -96,6 +96,32 @@ export const pt = {
       sab: "Sábado",
     },
   },
+  diet: {
+    title: "Dieta",
+    new: "Nova Dieta",
+    deleteSelected: "Excluir dietas selecionadas",
+    open: "Abrir dieta",
+    empty: "Nenhuma dieta cadastrada.",
+    detail: {
+      title: "Detalhe da dieta",
+    },
+    form: {
+      description: "Preencha os dados da nova dieta.",
+      title: "Título",
+      goal: "Objetivo",
+      goalPlaceholder: "Selecione o objetivo",
+      percent: "Percentual do objetivo (%)",
+      observation: "Observação",
+      save: "Salvar",
+      discard: "Descartar",
+      error: "Não foi possível salvar a dieta. Tente novamente.",
+    },
+    goals: {
+      SURPLUS: "Superávit",
+      DEFICIT: "Déficit",
+      MAINTENANCE: "Manutenção",
+    },
+  },
 };
 
 export type Dictionary = typeof pt;

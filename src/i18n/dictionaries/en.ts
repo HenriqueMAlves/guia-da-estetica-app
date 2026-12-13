@@ -98,4 +98,30 @@ export const en: Dictionary = {
       sab: "Saturday",
     },
   },
+  diet: {
+    title: "Diet",
+    new: "New Diet",
+    deleteSelected: "Delete selected diets",
+    open: "Open diet",
+    empty: "No diets yet.",
+    detail: {
+      title: "Diet details",
+    },
+    form: {
+      description: "Fill in the details of the new diet.",
+      title: "Title",
+      goal: "Goal",
+      goalPlaceholder: "Select the goal",
+      percent: "Goal percentage (%)",
+      observation: "Observation",
+      save: "Save",
+      discard: "Discard",
+      error: "Could not save the diet. Please try again.",
+    },
+    goals: {
+      SURPLUS: "Surplus",
+      DEFICIT: "Deficit",
+      MAINTENANCE: "Maintenance",
+    },
+  },
 };
