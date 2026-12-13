@@ -153,6 +153,47 @@ export const pt = {
       MAINTENANCE: "Manutenção",
     },
   },
+  bodyMetrics: {
+    title: "Medidas",
+    average: {
+      title: "Média dos 7 dias até o último registro",
+    },
+    fields: {
+      gender: "Sexo",
+      age: "Idade",
+      height: "Altura",
+      weight: "Peso",
+      waist: "Cintura",
+      neck: "Pescoço",
+      hip: "Quadril",
+      bodyFat: "Gordura corporal",
+    },
+    genders: {
+      MALE: "Masculino",
+      FEMALE: "Feminino",
+    },
+    form: {
+      title: "Registrar medidas",
+      description: "Informe suas medidas em números inteiros. A gordura corporal é estimada a partir delas.",
+      genderPlaceholder: "Selecione o sexo",
+      years: "anos",
+      optional: "opcional",
+      lastValue: "Último: {value}",
+      save: "Salvar medidas",
+      success: "Medidas salvas.",
+      error: "Não foi possível salvar as medidas. Confira os dados e tente novamente.",
+      waistError: "A cintura precisa ser maior que o pescoço.",
+    },
+    chart: {
+      title: "Evolução",
+      description: "Peso e gordura corporal ao longo do tempo.",
+      empty: "Salve suas medidas para acompanhar a evolução aqui.",
+      change: "{value} desde {date}",
+      points: "p.p.",
+      table: "Ver em tabela",
+      date: "Data",
+    },
+  },
 };
 
 export type Dictionary = typeof pt;
