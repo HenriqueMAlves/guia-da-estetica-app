@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { Meal } from "./meal";
 
 export const DIET_GOALS = ["SURPLUS", "DEFICIT", "MAINTENANCE"] as const;
 
@@ -15,6 +16,8 @@ export type Diet = {
   updatedAt: string;
   userId: string;
 };
+
+export type DietDetail = Diet & { meals: Meal[] };
 
 export const dietSchema = z.object({
   title: z.string().trim().min(1, "Title is required"),

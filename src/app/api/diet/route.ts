@@ -1,8 +1,8 @@
 import { apiFetch, ApiQueryParams, IStandardApiResponse } from "@/lib/api";
-import { Diet, DietInput } from "@/schema/diet";
+import { Diet, DietDetail, DietInput } from "@/schema/diet";
 
 export async function dietGet(token: string, query?: ApiQueryParams) {
-  const result = await apiFetch<IStandardApiResponse<Diet[]>>("/diet", {
+  const result = await apiFetch<IStandardApiResponse<DietDetail[]>>("/diet", {
     method: "GET",
     token,
     query,
