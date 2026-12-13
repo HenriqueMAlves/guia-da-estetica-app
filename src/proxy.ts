@@ -21,6 +21,7 @@ export const config = {
     "/dashboard/:path*",
     "/diet/:path*",
     "/diet-detail/:path*",
+    "/body-metrics/:path*",
     "/login",
   ],
 };
@@ -29,5 +30,6 @@ export const appRoutes = [
   { path: "/dashboard", sendTo: "/login", hasSession: true },
   { path: "/diet", sendTo: "/login", hasSession: true },
   { path: "/diet-detail", sendTo: "/login", hasSession: true },
+  { path: "/body-metrics", sendTo: "/login", hasSession: true },
   { path: "/login", sendTo: "/dashboard", hasSession: false },
 ];
