@@ -10,7 +10,7 @@ import { useI18n } from "@/i18n/locale-provider";
 import { Diet } from "@/schema/diet";
 import DietGoalLabel from "./diet-goal-label";
 
-const dietDetailPath = (dietId: string) => `/diet-detail/${dietId}`;
+const dietDetailPath = (dietId: string) => `/diet-detail?dietId=${dietId}`;
 
 export default function ListDiet({
   diets,
