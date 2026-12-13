@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment } from "react";
+import { Fragment, useState, useTransition } from "react";
 import {
   Card,
   CardContent,
@@ -21,6 +21,7 @@ import { Exercise } from "@/schema/exercise";
 import { DailyWorkout } from "@/schema/workout";
 import WeekdayLabel from "./weekday-label";
 import NewExerciseDialog from "../_exercise/new-exercise-dialog";
+import { deleteExercise } from "../_exercise/actions";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -113,6 +114,16 @@ export function CardContentCarousel({
   exercises: Exercise[];
 }) {
   const { translate } = useI18n();
+  const [hasDeleteError, setHasDeleteError] = useState(false);
+  const [isDeleting, startTransition] = useTransition();
+
+  function handleDelete(exerciseId: string) {
+    startTransition(async () => {
+      const response = await deleteExercise(exerciseId);
+      setHasDeleteError(response.status !== "success");
+    });
+  }
+
   const columns = [
     translate("workout.columns.name"),
     translate("workout.columns.type"),
@@ -165,18 +176,36 @@ export function CardContentCarousel({
               <div className="font-bold text-muted-foreground group-hover:text-popover-foreground">
                 {exercise.rest_time}
               </div>
-              <OptionsLineCarousel exercise={exercise} />
+              <OptionsLineCarousel
+                exercise={exercise}
+                disabled={isDeleting}
+                onDelete={handleDelete}
+              />
             </div>
           ))}
         </div>
       </CardContent>
+
+      {hasDeleteError && (
+        <p role="alert" className="px-(--card-spacing) text-sm text-destructive">
+          {translate("workout.deleteExercise.error")}
+        </p>
+      )}
 
       <NewExerciseDialog workoutId={workoutId} />
     </>
   );
 }
 
-export function OptionsLineCarousel({ exercise }: { exercise: Exercise }) {
+export function OptionsLineCarousel({
+  exercise,
+  disabled,
+  onDelete,
+}: {
+  exercise: Exercise;
+  disabled: boolean;
+  onDelete: (exerciseId: string) => void;
+}) {
   return (
     <div className="flex justify-end">
       <DropdownMenu>
@@ -197,7 +226,8 @@ export function OptionsLineCarousel({ exercise }: { exercise: Exercise }) {
           </DropdownMenuItem>
           <DropdownMenuItem
             className="text-destructive focus:text-destructive"
-            onClick={() => console.log("excluir", exercise.id)}
+            disabled={disabled}
+            onClick={() => onDelete(exercise.id)}
           >
             <Trash2 className="mr-2 size-4" />
             Excluir

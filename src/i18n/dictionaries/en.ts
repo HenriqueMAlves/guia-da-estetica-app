@@ -75,6 +75,9 @@ export const en: Dictionary = {
       submit: "Add exercise",
       error: "Could not add the exercise. Check the data and try again.",
     },
+    deleteExercise: {
+      error: "Could not delete the exercise. Please try again.",
+    },
     weekdays: {
       dom: "Sunday",
       seg: "Monday",

@@ -5,7 +5,7 @@ import { z } from "zod";
 import { ApiError, IStandardApiResponse, toErrorResponse } from "@/lib/api";
 import { requireSession } from "@/lib/session";
 import { Exercise, exerciseSchema } from "@/schema/exercise";
-import { exerciseCreate } from "../../api/exercise/route";
+import { exerciseCreate, exerciseDelete } from "../../api/exercise/route";
 
 export async function createExercise(
   formData: FormData,
@@ -35,6 +35,22 @@ export async function createExercise(
     refresh();
     return response;
   } catch (error) {
+    if (error instanceof ApiError) return toErrorResponse(error);
+    throw error;
+  }
+}
+
+export async function deleteExercise(
+  exerciseId: string,
+): Promise<IStandardApiResponse<Exercise>> {
+  const { token } = await requireSession();
+
+  try {
+    const response = await exerciseDelete(token, exerciseId);
+    refresh();
+    return response;
+  } catch (error) {
+    refresh();
     if (error instanceof ApiError) return toErrorResponse(error);
     throw error;
   }
