@@ -26,11 +26,20 @@ import {
 import { Button } from "@/components/ui/button";
 import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 
-type Props = {
+type Selection = {
+  selectedIds: Set<string>;
+  onToggle: (id: string, checked: boolean) => void;
+};
+
+type Props = Selection & {
   workouts: DailyWorkout[];
 };
 
-export default function CarouselWorkout({ workouts }: Props) {
+export default function CarouselWorkout({
+  workouts,
+  selectedIds,
+  onToggle,
+}: Props) {
   return (
     <>
       <div className="flex pl-[5%] h-[calc(100vh-15rem)]">
@@ -39,7 +48,11 @@ export default function CarouselWorkout({ workouts }: Props) {
             {workouts.map((sheet) => (
               <CarouselItem key={sheet.id}>
                 <Card className="h-[calc(100vh-15rem)] p-6 bg-(--card-contrast)">
-                  <CardHeaderCarousel sheet={sheet} />
+                  <CardHeaderCarousel
+                    sheet={sheet}
+                    selectedIds={selectedIds}
+                    onToggle={onToggle}
+                  />
 
                   <CardContentCarousel exercises={sheet.exercises} />
                 </Card>
@@ -54,12 +67,21 @@ export default function CarouselWorkout({ workouts }: Props) {
   );
 }
 
-export function CardHeaderCarousel({ sheet }: { sheet: DailyWorkout }) {
+export function CardHeaderCarousel({
+  sheet,
+  selectedIds,
+  onToggle,
+}: Selection & { sheet: DailyWorkout }) {
   return (
     <>
       <CardHeader>
         <div className="flex row-auto gap-2 items-center">
-          <Checkbox className="rounded-full size-5" id={sheet.id} />
+          <Checkbox
+            className="rounded-full size-5"
+            id={sheet.id}
+            checked={selectedIds.has(sheet.id)}
+            onCheckedChange={(checked) => onToggle(sheet.id, checked === true)}
+          />
           <CardTitle className="text-5xl">{sheet.title}</CardTitle>
         </div>
         <CardDescription>

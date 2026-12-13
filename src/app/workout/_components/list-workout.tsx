@@ -5,8 +5,12 @@ import { DailyWorkout } from "@/schema/workout";
 
 export default function ListWorkout({
   workouts,
+  selectedIds,
+  onToggle,
 }: {
   workouts: DailyWorkout[];
+  selectedIds: Set<string>;
+  onToggle: (id: string, checked: boolean) => void;
 }) {
   return (
     <div className="flex h-[calc(100vh-15rem)] flex-col overflow-y-auto px-4">
@@ -15,7 +19,12 @@ export default function ListWorkout({
           key={sheet.id}
           className="flex items-center gap-3 border-b-2 border-solid border-primary px-1 py-3 hover:bg-secondary-foreground"
         >
-          <Checkbox className="rounded-full size-5" id={sheet.id} />
+          <Checkbox
+            className="rounded-full size-5"
+            id={sheet.id}
+            checked={selectedIds.has(sheet.id)}
+            onCheckedChange={(checked) => onToggle(sheet.id, checked === true)}
+          />
           <div className="text-xl font-bold">{sheet.title}</div>
           <div>|</div>
           <div className="font-bold text-muted-foreground">{sheet.weekday}</div>

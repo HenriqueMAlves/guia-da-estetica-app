@@ -2,12 +2,9 @@ import { getTranslations } from "@/i18n/server";
 import { getWorkoutByUserId, logout } from "./actions";
 import DefaultHeader from "@/components/default-header";
 import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import ButtonListCarousel from "./_components/button-list-carousel";
-import { Trash2 } from "lucide-react";
-import CarouselWorkout from "./_components/carousel-workout";
-import ListWorkout from "./_components/list-workout";
 import NewWorkoutDialog from "./_components/new-workout-dialog";
+import WorkoutBoard from "./_components/workout-board";
 
 export const instant = false;
 
@@ -54,30 +51,25 @@ export default async function WorkoutPage({
         />
       </header>
 
-      <Card>
-        <div className="flex gap-2 pl-2 overflow-x-auto">
-          <ButtonListCarousel listCarouselText={listCarouselText} />
-          <NewWorkoutDialog labels={newWorkoutLabels} />
-          <Button variant={"destructive"}>
-            <Trash2 className="size-4" />
-            {translate("workout.deleteSelectedSheets")}
-          </Button>
-        </div>
-      </Card>
-
-      <Card className="flex-1">
-        <div className="flex-1">
-          {workoutsResponse.status !== "success" ? (
-            <p role="alert" className="p-6 text-sm text-destructive">
-              {workoutsResponse.message}
-            </p>
-          ) : isCarousel ? (
-            <CarouselWorkout workouts={workouts} />
-          ) : (
-            <ListWorkout workouts={workouts} />
-          )}
-        </div>
-      </Card>
+      {workoutsResponse.status !== "success" ? (
+        <Card>
+          <p role="alert" className="p-6 text-sm text-destructive">
+            {workoutsResponse.message}
+          </p>
+        </Card>
+      ) : (
+        <WorkoutBoard
+          workouts={workouts}
+          isCarousel={isCarousel}
+          deleteLabel={translate("workout.deleteSelectedSheets")}
+          toolbar={
+            <>
+              <ButtonListCarousel listCarouselText={listCarouselText} />
+              <NewWorkoutDialog labels={newWorkoutLabels} />
+            </>
+          }
+        />
+      )}
     </main>
   );
 }
