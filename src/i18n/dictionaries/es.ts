@@ -63,6 +63,13 @@ export const es: Dictionary = {
       save: "Guardar",
       discard: "Descartar",
     },
+    columns: {
+      name: "Ejercicio",
+      type: "Tipo",
+      sets: "Series",
+      reps: "Repeticiones",
+      restTime: "Descanso",
+    },
     weekdays: {
       dom: "Domingo",
       seg: "Lunes",

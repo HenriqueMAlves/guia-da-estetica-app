@@ -63,6 +63,13 @@ export const en: Dictionary = {
       save: "Save",
       discard: "Discard",
     },
+    columns: {
+      name: "Exercise",
+      type: "Type",
+      sets: "Sets",
+      reps: "Reps",
+      restTime: "Rest",
+    },
     weekdays: {
       dom: "Sunday",
       seg: "Monday",

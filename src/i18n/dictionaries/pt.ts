@@ -61,6 +61,13 @@ export const pt = {
       save: "Salvar",
       discard: "Descartar",
     },
+    columns: {
+      name: "Exercício",
+      type: "Tipo",
+      sets: "Séries",
+      reps: "Repetições",
+      restTime: "Descanso",
+    },
     weekdays: {
       dom: "Domingo",
       seg: "Segunda",

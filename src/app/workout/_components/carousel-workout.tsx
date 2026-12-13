@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import {
   Card,
   CardContent,
@@ -15,6 +16,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Checkbox } from "@/components/ui/checkbox";
+import { useI18n } from "@/i18n/locale-provider";
 import { Exercise } from "@/schema/exercise";
 import { DailyWorkout } from "@/schema/workout";
 import WeekdayLabel from "./weekday-label";
@@ -100,9 +102,26 @@ export function CardHeaderCarousel({
 }
 
 export function CardContentCarousel({ exercises }: { exercises: Exercise[] }) {
+  const { translate } = useI18n();
+  const columns = [
+    translate("workout.columns.name"),
+    translate("workout.columns.type"),
+    translate("workout.columns.sets"),
+    translate("workout.columns.reps"),
+    translate("workout.columns.restTime"),
+  ];
+
   return (
     <CardContent>
       <div className="grid w-full grid-cols-[auto_auto_auto_auto_auto_auto_auto_auto_1fr_auto] gap-x-3">
+        <div className="col-span-full grid h-10 grid-cols-subgrid items-center border-b-4 border-solid border-primary px-1">
+          {columns.map((column, index) => (
+            <Fragment key={column}>
+              {index > 0 && <div className="font-bold">|</div>}
+              <div className="text-sm font-bold uppercase">{column}</div>
+            </Fragment>
+          ))}
+        </div>
         {exercises.map((exercise) => (
           <div
             key={exercise.id}
