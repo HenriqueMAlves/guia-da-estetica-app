@@ -28,11 +28,11 @@ export type ApiQueryParams = {
     orderBy?: Record<string, any>;
     select?: Record<string, any>;
     include?: Record<string, any>;
-    omit: Record<string, any>;
-    distinct: Record<string, any>;
-    cursor: Record<string, any>;
-    take: Record<string, any>;
-    skip: Record<string, any>;
+    omit?: Record<string, any>;
+    distinct?: Record<string, any>;
+    cursor?: Record<string, any>;
+    take?: Record<string, any>;
+    skip?: Record<string, any>;
   };
 };
 
@@ -74,6 +74,16 @@ export async function apiFetch<T>(
   }
 
   return body as T;
+}
+
+export function toErrorResponse<T>(error: ApiError): IStandardApiResponse<T> {
+  return (
+    (error.details as IStandardApiResponse<T> | undefined) ?? {
+      status: "error",
+      message: error.message,
+      timestamp: new Date().toISOString(),
+    }
+  );
 }
 
 async function parseBody(response: Response): Promise<unknown> {

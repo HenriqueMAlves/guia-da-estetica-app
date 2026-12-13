@@ -46,6 +46,56 @@ export const pt = {
       save: "Salvar",
     },
   },
+  workout: {
+    title: "Treino",
+    displayList: "Exibir lista",
+    displayCarousel: "Exibir carrossel",
+    newSheet: "Nova Folha de Treino",
+    deleteSelectedSheets: "Excluir Folhas selecionadas",
+    form: {
+      description: "Preencha os dados da nova folha de treino.",
+      title: "Título",
+      weekday: "Dia da semana",
+      weekdayPlaceholder: "Selecione o dia",
+      observation: "Observação",
+      save: "Salvar",
+      discard: "Descartar",
+      error: "Não foi possível salvar a folha de treino. Tente novamente.",
+    },
+    editSheet: {
+      title: "Editar folha de treino",
+      description: "Altere os dados da folha de treino.",
+    },
+    columns: {
+      name: "Exercício",
+      type: "Tipo",
+      sets: "Séries",
+      reps: "Repetições",
+      restTime: "Descanso",
+    },
+    newExercise: {
+      description: "Preencha os dados do novo exercício.",
+      submit: "Adicionar exercício",
+      error: "Não foi possível adicionar o exercício. Confira os dados e tente novamente.",
+    },
+    editExercise: {
+      title: "Editar exercício",
+      description: "Altere os dados do exercício.",
+      error: "Não foi possível editar o exercício. Confira os dados e tente novamente.",
+    },
+    deleteExercise: {
+      error: "Não foi possível excluir o exercício. Tente novamente.",
+    },
+    weekdays: {
+      dom: "Domingo",
+      seg: "Segunda",
+      ter: "Terça",
+      qua: "Quarta",
+      qui: "Quinta",
+      sex: "Sexta",
+      sab: "Sábado",
+    },
+  },
 };
 
 export type Dictionary = typeof pt;

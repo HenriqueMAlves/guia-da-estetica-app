@@ -53,6 +53,7 @@
   --foreground: #131e37;
   --card: #eeefff;
   --card-foreground: #131e37;
+  --card-contrast: #fcedc8;
   --popover: #ffffff;
   --popover-foreground: #131e37;
 
@@ -98,6 +99,7 @@
   --foreground: #eeaa11;
   --card: #0f114a;
   --card-foreground: #eeaa11;
+  --card-contrast: #1b1000;
   --popover: #ffffff;
   --popover-foreground: #131e37;
 
@@ -110,7 +112,6 @@
   --muted: oklch(0.967 0.01 262);
   --muted-foreground: #ddecff;
 
-  /* Amarelo: use como fundo com texto escuro, nunca como texto sobre branco */
   --accent: oklch(0.905 0.182 98);
   --accent-foreground: oklch(0.24 0.05 265);
 
@@ -142,16 +143,25 @@
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus,
-  textarea:-webkit-autofill,
+  textarea:-webkit-autofill {
+    transition: background-color 5000s ease-in-out 0s;
+  }
   select:-webkit-autofill {
     -webkit-text-fill-color: var(--foreground);
     -webkit-box-shadow: 0 0 0 1000px var(--background) inset;
     box-shadow: 0 0 0 1000px var(--background) inset;
     caret-color: var(--foreground);
-    transition: background-color 5000s ease-in-out 0s;
   }
   body {
     background-color: var(--background);
     color: var(--foreground);
   }
+}
+
+[data-slot="checkbox"] {
+  border: var(--color-foreground) 2px solid;
+}
+
+[data-slot="checkbox"][data-state="checked"] {
+  border: var(--color-foreground) 2px solid;
 }
