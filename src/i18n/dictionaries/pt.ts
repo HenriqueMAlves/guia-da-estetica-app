@@ -73,6 +73,11 @@ export const pt = {
       submit: "Adicionar exercício",
       error: "Não foi possível adicionar o exercício. Confira os dados e tente novamente.",
     },
+    editExercise: {
+      title: "Editar exercício",
+      description: "Altere os dados do exercício.",
+      error: "Não foi possível editar o exercício. Confira os dados e tente novamente.",
+    },
     deleteExercise: {
       error: "Não foi possível excluir o exercício. Tente novamente.",
     },

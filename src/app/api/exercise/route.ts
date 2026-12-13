@@ -1,5 +1,9 @@
 import { apiFetch, ApiQueryParams, IStandardApiResponse } from "@/lib/api";
-import { Exercise, ExerciseInput } from "@/schema/exercise";
+import {
+  Exercise,
+  ExerciseInput,
+  ExerciseUpdateInput,
+} from "@/schema/exercise";
 
 type ExerciseResponse = IStandardApiResponse<Exercise[]>;
 
@@ -19,6 +23,23 @@ export async function exerciseCreate(token: string, exercise: ExerciseInput) {
     token,
     body: JSON.stringify(exercise),
   });
+
+  return result;
+}
+
+export async function exerciseUpdate(
+  token: string,
+  exerciseId: string,
+  exercise: ExerciseUpdateInput,
+) {
+  const result = await apiFetch<IStandardApiResponse<Exercise>>(
+    `/exercise/${exerciseId}`,
+    {
+      method: "PATCH",
+      token,
+      body: JSON.stringify(exercise),
+    },
+  );
 
   return result;
 }

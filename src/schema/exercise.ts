@@ -26,3 +26,13 @@ export const exerciseSchema = z.object({
 });
 
 export type ExerciseInput = z.infer<typeof exerciseSchema>;
+
+export const exerciseUpdateSchema = exerciseSchema.omit({
+  active: true,
+  workoutId: true,
+});
+
+export type ExerciseUpdateInput = Pick<
+  Exercise,
+  "name" | "type" | "sets" | "reps" | "rest_time" | "observation"
+>;

@@ -21,6 +21,7 @@ import { Exercise } from "@/schema/exercise";
 import { DailyWorkout } from "@/schema/workout";
 import WeekdayLabel from "./weekday-label";
 import NewExerciseDialog from "../_exercise/new-exercise-dialog";
+import EditExerciseDialog from "../_exercise/edit-exercise-dialog";
 import { deleteExercise } from "../_exercise/actions";
 import {
   DropdownMenu,
@@ -187,7 +188,10 @@ export function CardContentCarousel({
       </CardContent>
 
       {hasDeleteError && (
-        <p role="alert" className="px-(--card-spacing) text-sm text-destructive">
+        <p
+          role="alert"
+          className="px-(--card-spacing) text-sm text-destructive"
+        >
           {translate("workout.deleteExercise.error")}
         </p>
       )}
@@ -206,6 +210,8 @@ export function OptionsLineCarousel({
   disabled: boolean;
   onDelete: (exerciseId: string) => void;
 }) {
+  const [isEditing, setIsEditing] = useState(false);
+
   return (
     <div className="flex justify-end">
       <DropdownMenu>
@@ -220,7 +226,7 @@ export function OptionsLineCarousel({
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuItem onClick={() => console.log("editar", exercise.id)}>
+          <DropdownMenuItem onClick={() => setIsEditing(true)}>
             <Pencil className="mr-2 size-4" />
             Editar
           </DropdownMenuItem>
@@ -234,6 +240,12 @@ export function OptionsLineCarousel({
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+
+      <EditExerciseDialog
+        exercise={exercise}
+        open={isEditing}
+        onOpenChange={setIsEditing}
+      />
     </div>
   );
 }

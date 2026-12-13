@@ -75,6 +75,11 @@ export const es: Dictionary = {
       submit: "Añadir ejercicio",
       error: "No fue posible añadir el ejercicio. Revisa los datos e inténtalo de nuevo.",
     },
+    editExercise: {
+      title: "Editar ejercicio",
+      description: "Modifica los datos del ejercicio.",
+      error: "No fue posible editar el ejercicio. Revisa los datos e inténtalo de nuevo.",
+    },
     deleteExercise: {
       error: "No fue posible eliminar el ejercicio. Inténtalo de nuevo.",
     },
