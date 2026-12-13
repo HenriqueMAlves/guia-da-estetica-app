@@ -70,6 +70,11 @@ export const es: Dictionary = {
       reps: "Repeticiones",
       restTime: "Descanso",
     },
+    newExercise: {
+      description: "Completa los datos del nuevo ejercicio.",
+      submit: "Añadir ejercicio",
+      error: "No fue posible añadir el ejercicio. Revisa los datos e inténtalo de nuevo.",
+    },
     weekdays: {
       dom: "Domingo",
       seg: "Lunes",

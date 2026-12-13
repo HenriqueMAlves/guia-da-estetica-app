@@ -68,6 +68,11 @@ export const pt = {
       reps: "Repetições",
       restTime: "Descanso",
     },
+    newExercise: {
+      description: "Preencha os dados do novo exercício.",
+      submit: "Adicionar exercício",
+      error: "Não foi possível adicionar o exercício. Confira os dados e tente novamente.",
+    },
     weekdays: {
       dom: "Domingo",
       seg: "Segunda",

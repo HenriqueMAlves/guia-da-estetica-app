@@ -70,6 +70,11 @@ export const en: Dictionary = {
       reps: "Reps",
       restTime: "Rest",
     },
+    newExercise: {
+      description: "Fill in the details of the new exercise.",
+      submit: "Add exercise",
+      error: "Could not add the exercise. Check the data and try again.",
+    },
     weekdays: {
       dom: "Sunday",
       seg: "Monday",

@@ -20,6 +20,7 @@ import { useI18n } from "@/i18n/locale-provider";
 import { Exercise } from "@/schema/exercise";
 import { DailyWorkout } from "@/schema/workout";
 import WeekdayLabel from "./weekday-label";
+import NewExerciseDialog from "../_exercise/new-exercise-dialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -57,7 +58,10 @@ export default function CarouselWorkout({
                     onToggle={onToggle}
                   />
 
-                  <CardContentCarousel exercises={sheet.exercises} />
+                  <CardContentCarousel
+                    workoutId={sheet.id}
+                    exercises={sheet.exercises}
+                  />
                 </Card>
               </CarouselItem>
             ))}
@@ -101,7 +105,13 @@ export function CardHeaderCarousel({
   );
 }
 
-export function CardContentCarousel({ exercises }: { exercises: Exercise[] }) {
+export function CardContentCarousel({
+  workoutId,
+  exercises,
+}: {
+  workoutId: string;
+  exercises: Exercise[];
+}) {
   const { translate } = useI18n();
   const columns = [
     translate("workout.columns.name"),
@@ -112,53 +122,57 @@ export function CardContentCarousel({ exercises }: { exercises: Exercise[] }) {
   ];
 
   return (
-    <CardContent>
-      <div className="grid w-full grid-cols-[auto_auto_auto_auto_auto_auto_auto_auto_1fr_auto] gap-x-3">
-        <div className="col-span-full grid h-10 grid-cols-subgrid items-center border-b-4 border-solid border-primary px-1">
-          {columns.map((column, index) => (
-            <Fragment key={column}>
-              {index > 0 && <div className="font-bold">|</div>}
-              <div className="text-sm font-bold uppercase">{column}</div>
-            </Fragment>
+    <>
+      <CardContent className="min-h-0 flex-1 overflow-y-auto py-1">
+        <div className="grid w-full grid-cols-[auto_auto_auto_auto_auto_auto_auto_auto_1fr_auto] gap-x-3">
+          <div className="col-span-full grid h-10 grid-cols-subgrid items-center border-b-4 border-solid border-primary px-1">
+            {columns.map((column, index) => (
+              <Fragment key={column}>
+                {index > 0 && <div className="font-bold">|</div>}
+                <div className="text-sm font-bold uppercase">{column}</div>
+              </Fragment>
+            ))}
+          </div>
+          {exercises.map((exercise) => (
+            <div
+              key={exercise.id}
+              className="group col-span-full grid h-10 grid-cols-subgrid items-center border-b-2 border-solid border-primary px-1 hover:bg-accent"
+            >
+              <div className="font-bold group-hover:text-popover-foreground">
+                {exercise.name}
+              </div>
+              <div className="font-bold group-hover:text-popover-foreground">
+                |
+              </div>
+              <div className="font-bold text-muted-foreground group-hover:text-popover-foreground">
+                {exercise.type}
+              </div>
+              <div className="font-bold group-hover:text-popover-foreground">
+                |
+              </div>
+              <div className="font-bold text-muted-foreground group-hover:text-popover-foreground">
+                {exercise.sets}
+              </div>
+              <div className="font-bold group-hover:text-popover-foreground">
+                |
+              </div>
+              <div className="font-bold text-muted-foreground group-hover:text-popover-foreground">
+                {exercise.reps}
+              </div>
+              <div className="font-bold group-hover:text-popover-foreground">
+                |
+              </div>
+              <div className="font-bold text-muted-foreground group-hover:text-popover-foreground">
+                {exercise.rest_time}
+              </div>
+              <OptionsLineCarousel exercise={exercise} />
+            </div>
           ))}
         </div>
-        {exercises.map((exercise) => (
-          <div
-            key={exercise.id}
-            className="group col-span-full grid h-10 grid-cols-subgrid items-center border-b-2 border-solid border-primary px-1 hover:bg-accent"
-          >
-            <div className="font-bold group-hover:text-popover-foreground">
-              {exercise.name}
-            </div>
-            <div className="font-bold group-hover:text-popover-foreground">
-              |
-            </div>
-            <div className="font-bold text-muted-foreground group-hover:text-popover-foreground">
-              {exercise.type}
-            </div>
-            <div className="font-bold group-hover:text-popover-foreground">
-              |
-            </div>
-            <div className="font-bold text-muted-foreground group-hover:text-popover-foreground">
-              {exercise.sets}
-            </div>
-            <div className="font-bold group-hover:text-popover-foreground">
-              |
-            </div>
-            <div className="font-bold text-muted-foreground group-hover:text-popover-foreground">
-              {exercise.reps}
-            </div>
-            <div className="font-bold group-hover:text-popover-foreground">
-              |
-            </div>
-            <div className="font-bold text-muted-foreground group-hover:text-popover-foreground">
-              {exercise.rest_time}
-            </div>
-            <OptionsLineCarousel exercise={exercise} />
-          </div>
-        ))}
-      </div>
-    </CardContent>
+      </CardContent>
+
+      <NewExerciseDialog workoutId={workoutId} />
+    </>
   );
 }
 
