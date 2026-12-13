@@ -17,6 +17,7 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import { Exercise } from "@/schema/exercise";
 import { DailyWorkout } from "@/schema/workout";
+import WeekdayLabel from "./weekday-label";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -86,7 +87,9 @@ export function CardHeaderCarousel({
         </div>
         <CardDescription>
           <div className="flex line gap-5 items-center">
-            <div className="text-3xl">{sheet.weekday}</div>
+            <div className="text-3xl">
+              <WeekdayLabel weekday={sheet.weekday} />
+            </div>
             <div>|</div>
             <div>{sheet.observation}</div>
           </div>

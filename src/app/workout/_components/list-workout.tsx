@@ -2,6 +2,7 @@
 
 import { Checkbox } from "@/components/ui/checkbox";
 import { DailyWorkout } from "@/schema/workout";
+import WeekdayLabel from "./weekday-label";
 
 export default function ListWorkout({
   workouts,
@@ -27,7 +28,9 @@ export default function ListWorkout({
           />
           <div className="text-xl font-bold">{sheet.title}</div>
           <div>|</div>
-          <div className="font-bold text-muted-foreground">{sheet.weekday}</div>
+          <div className="font-bold text-muted-foreground">
+            <WeekdayLabel weekday={sheet.weekday} />
+          </div>
           <div>|</div>
           <div className="text-muted-foreground">{sheet.observation}</div>
         </div>
