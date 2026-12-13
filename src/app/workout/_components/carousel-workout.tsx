@@ -131,12 +131,13 @@ export function CardContentCarousel({
     translate("workout.columns.sets"),
     translate("workout.columns.reps"),
     translate("workout.columns.restTime"),
+    translate("workout.form.observation"),
   ];
 
   return (
     <>
       <CardContent className="min-h-0 flex-1 overflow-y-auto py-1">
-        <div className="grid w-full grid-cols-[auto_auto_auto_auto_auto_auto_auto_auto_1fr_auto] gap-x-3">
+        <div className="grid w-full grid-cols-[repeat(10,auto)_minmax(8rem,1fr)_auto] gap-x-3">
           <div className="col-span-full grid h-10 grid-cols-subgrid items-center border-b-4 border-solid border-primary px-1">
             {columns.map((column, index) => (
               <Fragment key={column}>
@@ -176,6 +177,15 @@ export function CardContentCarousel({
               </div>
               <div className="font-bold text-muted-foreground group-hover:text-popover-foreground">
                 {exercise.rest_time}
+              </div>
+              <div className="font-bold group-hover:text-popover-foreground">
+                |
+              </div>
+              <div
+                className="truncate font-bold text-muted-foreground group-hover:text-popover-foreground"
+                title={exercise.observation ?? undefined}
+              >
+                {exercise.observation}
               </div>
               <OptionsLineCarousel
                 exercise={exercise}
