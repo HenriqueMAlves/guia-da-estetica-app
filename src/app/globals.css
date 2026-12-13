@@ -25,6 +25,9 @@
   --color-chart-1: var(--chart-1);
   --color-chart-weight: var(--chart-weight);
   --color-chart-body-fat: var(--chart-body-fat);
+  --color-chart-protein: var(--chart-protein);
+  --color-chart-carb: var(--chart-carb);
+  --color-chart-fat: var(--chart-fat);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -85,6 +88,9 @@
   --chart-5: oklch(0.852 0.199 92);
   --chart-weight: #2244ee;
   --chart-body-fat: #c27803;
+  --chart-protein: #2244ee;
+  --chart-carb: #c2379b;
+  --chart-fat: #c27803;
 
   --radius: 0.625rem;
 
@@ -132,6 +138,9 @@
   --chart-5: oklch(0.852 0.199 92);
   --chart-weight: #5b7cff;
   --chart-body-fat: #c98500;
+  --chart-protein: #5b7cff;
+  --chart-carb: #d9529f;
+  --chart-fat: #c98500;
 
   --radius: 0.625rem;
 

@@ -1,83 +1,62 @@
-import { LanguageSwitcher } from "@/components/language-switcher";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import DefaultHeader from "@/components/default-header";
 import { getTranslations } from "@/i18n/server";
-import { SettingsForm } from "./setting-form";
-import { Button } from "@/components/ui/button";
-import { logout } from "./actions";
-import { ThemePreview } from "./theme-preview";
-import { ThemeToggle } from "@/components/theme-toggle";
-import SideMenuComponent from "@/components/side-menu-component";
+import { getBodyMetricsByUserId } from "../body-metrics/actions";
+import { getDietByUserId } from "../diet/actions";
+import { getWorkoutByUserId } from "../workout/actions";
+import DietSummary from "./_components/diet-summary";
+import EvolutionOverview from "./_components/evolution-overview";
+import KpiGrid from "./_components/kpi-grid";
+import LoadErrorCard from "./_components/load-error-card";
+import WelcomeBanner from "./_components/welcome-banner";
+import WorkoutWeek from "./_components/workout-week";
+import { getUser, logout } from "./actions";
+
+export const instant = false;
 
 export default async function DashboardPage() {
   const { translate } = await getTranslations();
-
-  const settingsText = {
-    title: translate("dashboard.settings.title"),
-    name: translate("dashboard.settings.name"),
-    namePlaceholder: translate("dashboard.settings.namePlaceholder"),
-    role: translate("dashboard.settings.role"),
-    roles: {
-      viewer: translate("dashboard.settings.roles.viewer"),
-      editor: translate("dashboard.settings.roles.editor"),
-      admin: translate("dashboard.settings.roles.admin"),
-    },
-    active: translate("dashboard.settings.active"),
-    save: translate("dashboard.settings.save"),
-  };
+  const [user, workouts, diets, metrics] = await Promise.all([
+    getUser(),
+    getWorkoutByUserId(),
+    getDietByUserId(),
+    getBodyMetricsByUserId(),
+  ]);
 
   return (
-    <main className="space-y-6 p-6">
+    <main className="flex min-h-screen flex-col space-y-6 p-6">
       <header className="flex items-center justify-between">
-        <SideMenuComponent />
-        <h1 className="text-2xl font-semibold pl-20">
-          {translate("dashboard.title")}
-        </h1>
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <LanguageSwitcher />
-          <form action={logout}>
-            <Button variant="ghost" type="submit">
-              {translate("common.logout")}
-            </Button>
-          </form>
-        </div>
+        <DefaultHeader
+          logout={logout}
+          logoutPlaceholder={translate("common.logout")}
+          title={translate("dashboard.title")}
+        />
       </header>
 
-      <section className="grid grid-cols-2 gap-4">
-        <Card>
-          <CardHeader>
-            <CardDescription>
-              {translate("dashboard.stats.users")}
-            </CardDescription>
-            <CardTitle>1.248</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardDescription>
-              {translate("dashboard.stats.sessions")}
-            </CardDescription>
-            <CardTitle>312</CardTitle>
-          </CardHeader>
-        </Card>
-      </section>
+      <WelcomeBanner name={user.data?.name.trim().split(" ")[0]} />
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{translate("dashboard.settings.title")}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <SettingsForm t={settingsText} />
-        </CardContent>
-      </Card>
+      <KpiGrid metrics={metrics} workouts={workouts} />
 
-      <ThemePreview />
+      <div className="grid items-start gap-6 xl:grid-cols-3">
+        <div className="xl:col-span-2">
+          {workouts.status === "success" ? (
+            <WorkoutWeek workouts={workouts.data ?? []} />
+          ) : (
+            <LoadErrorCard title={translate("dashboard.workout.title")} />
+          )}
+        </div>
+
+        {diets.status === "success" ? (
+          <DietSummary diets={diets.data ?? []} />
+        ) : (
+          <LoadErrorCard title={translate("dashboard.diet.title")} />
+        )}
+      </div>
+
+      {metrics.status === "success" ? (
+        <EvolutionOverview metrics={metrics.data ?? []} />
+      ) : (
+        <LoadErrorCard title={translate("bodyMetrics.chart.title")} />
+      )}
     </main>
   );
 }
