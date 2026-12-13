@@ -1,4 +1,4 @@
-import { Dumbbell, LayoutDashboard } from "lucide-react";
+import { Dumbbell, LayoutDashboard, Utensils } from "lucide-react";
 import { SideMenu } from "@/components/side-menu";
 import { getTranslations } from "@/i18n/server";
 
@@ -15,6 +15,11 @@ export default async function SideMenuComponent() {
       href: "/workout",
       label: translate("workout.title"),
       icon: <Dumbbell />,
+    },
+    {
+      href: "/diet",
+      label: translate("diet.title"),
+      icon: <Utensils />,
     },
   ];
 

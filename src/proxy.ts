@@ -17,10 +17,17 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/login"],
+  matcher: [
+    "/dashboard/:path*",
+    "/diet/:path*",
+    "/diet-detail/:path*",
+    "/login",
+  ],
 };
 
 export const appRoutes = [
   { path: "/dashboard", sendTo: "/login", hasSession: true },
+  { path: "/diet", sendTo: "/login", hasSession: true },
+  { path: "/diet-detail", sendTo: "/login", hasSession: true },
   { path: "/login", sendTo: "/dashboard", hasSession: false },
 ];
