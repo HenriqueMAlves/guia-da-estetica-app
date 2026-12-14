@@ -1,5 +1,6 @@
 "use client";
 
+import { Table, TableCell, TableHead, TableRow } from "@/components/ui/table";
 import { useI18n } from "@/i18n/locale-provider";
 import { ChartPoint } from "./chart-scale";
 
@@ -14,31 +15,28 @@ export default function EvolutionTable({ points }: { points: ChartPoint[] }) {
         {translate("bodyMetrics.chart.table")}
       </summary>
       <div className="mt-3 max-h-72 overflow-auto">
-        <table className="w-full text-left">
+        <Table>
           <thead>
-            <tr className="border-b border-foreground/10 [&>th]:py-2 [&>th]:font-medium">
-              <th>{translate("bodyMetrics.chart.date")}</th>
-              <th>{translate("bodyMetrics.fields.weight")}</th>
-              <th>{translate("bodyMetrics.fields.bodyFat")}</th>
-            </tr>
+            <TableRow>
+              <TableHead>{translate("bodyMetrics.chart.date")}</TableHead>
+              <TableHead>{translate("bodyMetrics.fields.weight")}</TableHead>
+              <TableHead>{translate("bodyMetrics.fields.bodyFat")}</TableHead>
+            </TableRow>
           </thead>
           <tbody className="tabular-nums">
             {[...points].reverse().map((point) => (
-              <tr
-                key={point.id}
-                className="border-b border-foreground/10 last:border-0 [&>td]:py-2"
-              >
-                <td>{date.format(point.date)}</td>
-                <td>{number.format(point.weight)} kg</td>
-                <td>
+              <TableRow key={point.id}>
+                <TableCell>{date.format(point.date)}</TableCell>
+                <TableCell>{number.format(point.weight)} kg</TableCell>
+                <TableCell>
                   {point.bodyFat === null
                     ? "—"
                     : `${number.format(point.bodyFat)} %`}
-                </td>
-              </tr>
+                </TableCell>
+              </TableRow>
             ))}
           </tbody>
-        </table>
+        </Table>
       </div>
     </details>
   );

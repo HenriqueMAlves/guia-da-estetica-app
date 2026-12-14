@@ -1,6 +1,8 @@
 "use client";
 
 import { FormEvent, ReactNode, useId, useState, useTransition } from "react";
+import AlertMessage from "@/components/alert-message";
+import FieldLabel from "@/components/field-label";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -13,7 +15,6 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useI18n } from "@/i18n/locale-provider";
 import { IStandardApiResponse } from "@/lib/api";
 
@@ -88,7 +89,9 @@ export default function FormDialog({
                   key={field.name}
                   className={isNumber ? "space-y-2" : "col-span-2 space-y-2"}
                 >
-                  <Label htmlFor={id}>{field.label}</Label>
+                  <FieldLabel htmlFor={id} optional={field.optional}>
+                    {field.label}
+                  </FieldLabel>
                   <Input
                     id={id}
                     name={field.name}
@@ -101,11 +104,7 @@ export default function FormDialog({
             })}
           </div>
 
-          {hasError && (
-            <p role="alert" className="text-sm text-destructive">
-              {errorMessage}
-            </p>
-          )}
+          {hasError && <AlertMessage>{errorMessage}</AlertMessage>}
 
           <DialogFooter>
             <DialogClose asChild>
@@ -113,7 +112,7 @@ export default function FormDialog({
                 {translate("diet.form.discard")}
               </Button>
             </DialogClose>
-            <Button type="submit" disabled={isPending}>
+            <Button type="submit" isLoading={isPending}>
               {translate("diet.form.save")}
             </Button>
           </DialogFooter>

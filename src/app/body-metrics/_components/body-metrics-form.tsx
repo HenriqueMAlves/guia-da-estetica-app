@@ -1,7 +1,8 @@
 "use client";
 
 import { FormEvent, useState, useTransition } from "react";
-import { Save } from "lucide-react";
+import { CircleCheck, Save } from "lucide-react";
+import AlertMessage from "@/components/alert-message";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -80,10 +81,7 @@ export default function BodyMetricsForm({ latest }: { latest?: BodyMetrics }) {
                 onValueChange={setGender}
                 required
               >
-                <SelectTrigger
-                  id="gender"
-                  className="w-full data-[size=default]:h-10"
-                >
+                <SelectTrigger id="gender" className="w-full">
                   <SelectValue
                     placeholder={translate(
                       "bodyMetrics.form.genderPlaceholder",
@@ -136,30 +134,25 @@ export default function BodyMetricsForm({ latest }: { latest?: BodyMetrics }) {
               name="hip"
               label={translate("bodyMetrics.fields.hip")}
               unit="cm"
-              optionalLabel={
-                gender === "FEMALE"
-                  ? undefined
-                  : translate("bodyMetrics.form.optional")
-              }
+              optional={gender !== "FEMALE"}
               placeholder={lastValue(latest?.hip)}
             />
           </div>
 
           <div className="flex flex-wrap items-center justify-end gap-4">
-            {feedback && (
-              <p
-                role={feedback === "success" ? "status" : "alert"}
-                className={
-                  feedback === "success"
-                    ? "text-sm"
-                    : "text-sm text-destructive"
-                }
-              >
-                {translate(`bodyMetrics.form.${feedback}`)}
+            {feedback === "success" && (
+              <p role="status" className="flex items-center gap-2 text-sm">
+                <CircleCheck className="size-4 text-brand" />
+                {translate("bodyMetrics.form.success")}
               </p>
             )}
-            <Button type="submit" size="lg" disabled={isPending}>
-              <Save className="size-4" />
+            {feedback && feedback !== "success" && (
+              <AlertMessage>
+                {translate(`bodyMetrics.form.${feedback}`)}
+              </AlertMessage>
+            )}
+            <Button type="submit" size="lg" isLoading={isPending}>
+              {!isPending && <Save className="size-4" />}
               {translate("bodyMetrics.form.save")}
             </Button>
           </div>

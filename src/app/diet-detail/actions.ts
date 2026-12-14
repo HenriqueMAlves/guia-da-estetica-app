@@ -1,18 +1,10 @@
 "use server";
 
+import { activeByCreation } from "@/lib/active-items";
 import { ApiError, IStandardApiResponse, toErrorResponse } from "@/lib/api";
 import { requireSession } from "@/lib/session";
 import { DietDetail } from "@/schema/diet";
 import { dietGet } from "../api/diet/route";
-
-// A API não filtra nem ordena as refeições e os alimentos incluídos na dieta
-function activeByCreation<T extends { active: boolean; createdAt: string }>(
-  items: T[],
-): T[] {
-  return items
-    .filter((item) => item.active)
-    .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
-}
 
 export async function getDietDetail(
   dietId: string,

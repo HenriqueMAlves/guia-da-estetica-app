@@ -2,6 +2,35 @@ export const pt = {
   common: {
     logout: "Sair",
     loading: "Carregando...",
+    appName: "Guia da Estética",
+    close: "Fechar",
+    cancel: "Cancelar",
+    delete: "Excluir",
+    edit: "Editar",
+    options: "Opções",
+    optional: "opcional",
+    previous: "Anterior",
+    next: "Próximo",
+    skipToContent: "Pular para o conteúdo",
+    confirmDelete: {
+      one: "Excluir {name}?",
+      many: "Excluir itens selecionados ({value})?",
+      description: "Esta ação não pode ser desfeita.",
+    },
+  },
+  errors: {
+    home: "Ir para o dashboard",
+    unexpected: {
+      title: "Algo deu errado",
+      description:
+        "Não foi possível carregar esta página. Verifique sua conexão e tente novamente.",
+      retry: "Tentar novamente",
+    },
+    notFound: {
+      title: "Página não encontrada",
+      description:
+        "O endereço pode estar incorreto ou a página não existe mais.",
+    },
   },
   language: {
     label: "Idioma",
@@ -10,12 +39,15 @@ export const pt = {
     toggle: "Alternar tema",
   },
   sidebar: {
-    title: "Guia da Estética",
+    nav: "Navegação principal",
     open: "Abrir menu",
     close: "Fechar menu",
   },
   auth: {
     login: {
+      tagline: "Treino, dieta e medidas em um só lugar.",
+      showPassword: "Mostrar senha",
+      hidePassword: "Ocultar senha",
       title: "Entrar",
       description: "Acesse sua conta para continuar",
       email: "E-mail",
@@ -28,28 +60,57 @@ export const pt = {
   dashboard: {
     title: "Dashboard",
     welcome: "Olá, {name}",
-    stats: {
-      users: "Usuários",
-      sessions: "Sessões ativas",
+    welcomeAnonymous: "Olá!",
+    loadError: "Não foi possível carregar estes dados.",
+    viewAll: "Ver tudo",
+    kpi: {
+      label: "Resumo",
+      noMetrics: "Sem medidas registradas",
+      firstRecord: "Primeiro registro",
+      change: "{value} desde o registro anterior",
+      bmi: "IMC",
+      bmiReference: "Referência da OMS para adultos: 18,5 a 24,9",
+      bmiFormula: "Peso dividido pela altura ao quadrado",
+      trainingDays: "Dias de treino",
+      perWeek: "por semana",
+      exercises: "{value} exercícios no total",
     },
-    settings: {
-      title: "Configurações",
-      name: "Nome",
-      namePlaceholder: "Seu nome",
-      role: "Perfil",
-      roles: {
-        viewer: "Visualizador",
-        editor: "Editor",
-        admin: "Administrador",
-      },
-      active: "Conta ativa",
-      save: "Salvar",
+    workout: {
+      title: "Treino da semana",
+      week: "Dias da semana",
+      today: "Hoje, {day}",
+      rest: "Dia livre",
+      hasWorkout: "com treino",
+      next: "Próximo treino: {day}, {title}",
+      noExercises: "Nenhum exercício cadastrado neste treino.",
+    },
+    diet: {
+      title: "Dieta",
+      select: "Escolher dieta",
+      kcalPerDay: "kcal por dia",
+      protein: "Proteína",
+      carb: "Carboidrato",
+      fat: "Gordura",
+      shareHint: "Percentual das calorias que vem de cada macro.",
+      noFoods: "Nenhum alimento cadastrado.",
+    },
+    period: {
+      label: "Período",
+      month: "30 dias",
+      quarter: "90 dias",
+      year: "1 ano",
+      all: "Tudo",
+      empty: "Nenhum registro neste período.",
     },
   },
   workout: {
     title: "Treino",
-    displayList: "Exibir lista",
-    displayCarousel: "Exibir carrossel",
+    viewMode: "Modo de exibição",
+    displayList: "Lista",
+    displayCarousel: "Carrossel",
+    empty: "Nenhum treino cadastrado",
+    emptyHint: "Crie sua primeira folha de treino e adicione os exercícios.",
+    exerciseCount: "Exercícios: {value}",
     newSheet: "Nova Folha de Treino",
     deleteSelectedSheets: "Excluir Folhas selecionadas",
     form: {
@@ -76,12 +137,14 @@ export const pt = {
     newExercise: {
       description: "Preencha os dados do novo exercício.",
       submit: "Adicionar exercício",
-      error: "Não foi possível adicionar o exercício. Confira os dados e tente novamente.",
+      error:
+        "Não foi possível adicionar o exercício. Confira os dados e tente novamente.",
     },
     editExercise: {
       title: "Editar exercício",
       description: "Altere os dados do exercício.",
-      error: "Não foi possível editar o exercício. Confira os dados e tente novamente.",
+      error:
+        "Não foi possível editar o exercício. Confira os dados e tente novamente.",
     },
     deleteExercise: {
       error: "Não foi possível excluir o exercício. Tente novamente.",
@@ -102,13 +165,10 @@ export const pt = {
     deleteSelected: "Excluir dietas selecionadas",
     open: "Abrir dieta",
     empty: "Nenhuma dieta cadastrada.",
+    emptyHint: "Crie uma dieta para organizar suas refeições e calorias.",
     detail: {
       title: "Detalhe da dieta",
-      options: {
-        label: "Opções",
-        edit: "Editar",
-        delete: "Excluir",
-      },
+      back: "Voltar para as dietas",
       meal: {
         new: "Nova Refeição",
         newDescription: "Preencha os dados da nova refeição.",
@@ -117,7 +177,9 @@ export const pt = {
         name: "Nome",
         deleteSelected: "Excluir refeições selecionadas",
         empty: "Nenhuma refeição cadastrada.",
-        saveError: "Não foi possível salvar a refeição. Confira os dados e tente novamente.",
+        emptyHint: "Adicione a primeira refeição para montar a dieta.",
+        saveError:
+          "Não foi possível salvar a refeição. Confira os dados e tente novamente.",
         deleteError: "Não foi possível excluir as refeições. Tente novamente.",
       },
       food: {
@@ -132,7 +194,8 @@ export const pt = {
         carb: "Carboidrato (g)",
         fat: "Gordura (g)",
         kcal: "Kcal",
-        saveError: "Não foi possível salvar o alimento. Confira os dados e tente novamente.",
+        saveError:
+          "Não foi possível salvar o alimento. Confira os dados e tente novamente.",
         deleteError: "Não foi possível excluir o alimento. Tente novamente.",
       },
     },
@@ -174,14 +237,15 @@ export const pt = {
     },
     form: {
       title: "Registrar medidas",
-      description: "Informe suas medidas em números inteiros. A gordura corporal é estimada a partir delas.",
+      description:
+        "Informe suas medidas em números inteiros. A gordura corporal é estimada a partir delas.",
       genderPlaceholder: "Selecione o sexo",
       years: "anos",
-      optional: "opcional",
       lastValue: "Último: {value}",
       save: "Salvar medidas",
       success: "Medidas salvas.",
-      error: "Não foi possível salvar as medidas. Confira os dados e tente novamente.",
+      error:
+        "Não foi possível salvar as medidas. Confira os dados e tente novamente.",
       waistError: "A cintura precisa ser maior que o pescoço.",
     },
     chart: {

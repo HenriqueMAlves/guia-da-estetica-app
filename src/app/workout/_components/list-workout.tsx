@@ -1,9 +1,12 @@
 "use client";
 
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
+import { useI18n } from "@/i18n/locale-provider";
 import { DailyWorkout } from "@/schema/workout";
 import EditWorkoutDialog from "./edit-workout-dialog";
-import WeekdayLabel from "./weekday-label";
+import { useWeekdayLabel } from "./weekday-label";
 
 export default function ListWorkout({
   workouts,
@@ -14,31 +17,44 @@ export default function ListWorkout({
   selectedIds: Set<string>;
   onToggle: (id: string, checked: boolean) => void;
 }) {
+  const { translate } = useI18n();
+  const getWeekdayLabel = useWeekdayLabel();
+
   return (
-    <div className="flex h-[calc(100vh-15rem)] flex-col overflow-y-auto px-4">
-      {workouts.map((sheet) => (
-        <div
-          key={sheet.id}
-          className="flex items-center gap-3 border-b-2 border-solid border-primary px-1 py-3 hover:bg-secondary-foreground"
-        >
-          <Checkbox
-            className="rounded-full size-5"
-            id={sheet.id}
-            checked={selectedIds.has(sheet.id)}
-            onCheckedChange={(checked) => onToggle(sheet.id, checked === true)}
-          />
-          <div className="text-xl font-bold">{sheet.title}</div>
-          <div>|</div>
-          <div className="font-bold text-muted-foreground">
-            <WeekdayLabel weekday={sheet.weekday} />
-          </div>
-          <div>|</div>
-          <div className="text-muted-foreground">{sheet.observation}</div>
-          <div className="ml-auto">
+    <Card className="py-0">
+      <ul className="divide-y">
+        {workouts.map((sheet) => (
+          <li
+            key={sheet.id}
+            className="flex items-center gap-4 px-(--card-spacing) py-4 transition-colors hover:bg-muted/50"
+          >
+            <Checkbox
+              className="size-5"
+              id={sheet.id}
+              aria-label={sheet.title}
+              checked={selectedIds.has(sheet.id)}
+              onCheckedChange={(checked) =>
+                onToggle(sheet.id, checked === true)
+              }
+            />
+            <div className="min-w-0 flex-1 space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-base font-semibold wrap-anywhere">
+                  {sheet.title}
+                </h2>
+                <Badge>{getWeekdayLabel(sheet.weekday)}</Badge>
+              </div>
+              <p className="text-muted-foreground">
+                {translate("workout.exerciseCount", {
+                  value: sheet.exercises.length,
+                })}
+                {sheet.observation && ` · ${sheet.observation}`}
+              </p>
+            </div>
             <EditWorkoutDialog workout={sheet} />
-          </div>
-        </div>
-      ))}
-    </div>
+          </li>
+        ))}
+      </ul>
+    </Card>
   );
 }

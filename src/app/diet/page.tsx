@@ -1,35 +1,28 @@
-import DefaultHeader from "@/components/default-header";
-import { Card } from "@/components/ui/card";
+import type { Metadata } from "next";
+import AlertMessage from "@/components/alert-message";
+import PageShell from "@/components/page-shell";
 import { getTranslations } from "@/i18n/server";
-import { logout } from "../dashboard/actions";
 import DietBoard from "./_components/diet-board";
 import { getDietByUserId } from "./actions";
 
 export const instant = false;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { translate } = await getTranslations();
+  return { title: translate("diet.title") };
+}
 
 export default async function DietPage() {
   const { translate } = await getTranslations();
   const dietsResponse = await getDietByUserId();
 
   return (
-    <main className="flex min-h-screen flex-col space-y-6 p-6">
-      <header className="flex items-center justify-between">
-        <DefaultHeader
-          logout={logout}
-          logoutPlaceholder={translate("common.logout")}
-          title={translate("diet.title")}
-        />
-      </header>
-
+    <PageShell title={translate("diet.title")}>
       {dietsResponse.status !== "success" ? (
-        <Card>
-          <p role="alert" className="p-6 text-sm text-destructive">
-            {dietsResponse.message}
-          </p>
-        </Card>
+        <AlertMessage>{dietsResponse.message}</AlertMessage>
       ) : (
         <DietBoard diets={dietsResponse.data ?? []} />
       )}
-    </main>
+    </PageShell>
   );
 }

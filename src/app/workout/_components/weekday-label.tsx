@@ -9,10 +9,9 @@ function isWeekday(value: string): value is Weekday {
   return value in pt.workout.weekdays;
 }
 
-export default function WeekdayLabel({ weekday }: { weekday: string }) {
+export function useWeekdayLabel() {
   const { translate } = useI18n();
 
-  return isWeekday(weekday)
-    ? translate(`workout.weekdays.${weekday}`)
-    : weekday;
+  return (weekday: string) =>
+    isWeekday(weekday) ? translate(`workout.weekdays.${weekday}`) : weekday;
 }

@@ -25,7 +25,7 @@ export default function EditWorkoutDialog({
         <Button
           variant="ghost"
           size="icon"
-          aria-label={translate("workout.editSheet.title")}
+          aria-label={`${translate("common.edit")}: ${workout.title}`}
         >
           <Pencil className="size-4" />
         </Button>

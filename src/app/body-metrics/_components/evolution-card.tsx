@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
+import { ChartLine } from "lucide-react";
+import EmptyState from "@/components/empty-state";
 import {
   Card,
+  CardAction,
   CardContent,
   CardDescription,
   CardHeader,
@@ -14,7 +17,17 @@ import { BodyMetrics } from "@/schema/body-metrics";
 import EvolutionChart from "./evolution-chart";
 import EvolutionTable from "./evolution-table";
 
-export default function EvolutionCard({ metrics }: { metrics: BodyMetrics[] }) {
+type Props = {
+  metrics: BodyMetrics[];
+  action?: ReactNode;
+  emptyMessage?: string;
+};
+
+export default function EvolutionCard({
+  metrics,
+  action,
+  emptyMessage,
+}: Props) {
   const { translate } = useI18n();
   const containerRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
@@ -37,19 +50,25 @@ export default function EvolutionCard({ metrics }: { metrics: BodyMetrics[] }) {
 
   return (
     <Card>
-      <CardHeader>
+      <CardHeader className="max-sm:grid-cols-1!">
         <CardTitle>{translate("bodyMetrics.chart.title")}</CardTitle>
         <CardDescription>
           {translate("bodyMetrics.chart.description")}
         </CardDescription>
+        {action && (
+          <CardAction className="max-sm:col-start-1 max-sm:row-start-3 max-sm:justify-self-start">
+            {action}
+          </CardAction>
+        )}
       </CardHeader>
 
       <CardContent>
         <div ref={containerRef} className="min-h-24 space-y-4">
           {points.length === 0 && (
-            <p className="py-8 text-center text-muted-foreground">
-              {translate("bodyMetrics.chart.empty")}
-            </p>
+            <EmptyState
+              icon={ChartLine}
+              title={emptyMessage ?? translate("bodyMetrics.chart.empty")}
+            />
           )}
           {/* Só após medir a largura: as datas dependem do fuso do navegador */}
           {points.length > 0 && width > 0 && (

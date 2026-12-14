@@ -1,13 +1,21 @@
 "use client";
 
-import { Fragment, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
+import AlertMessage from "@/components/alert-message";
+import RowOptions from "@/components/row-options";
 import { CardContent } from "@/components/ui/card";
+import { Table, TableCell, TableHead, TableRow } from "@/components/ui/table";
 import { useI18n } from "@/i18n/locale-provider";
 import { Food } from "@/schema/food";
 import { deleteFood } from "../_food/actions";
+import EditFoodDialog from "../_food/edit-food-dialog";
 import { FOOD_FIELDS } from "../_food/food-fields";
 import NewFoodDialog from "../_food/new-food-dialog";
-import FoodOptions from "./food-options";
+
+const [NAME, ...VALUES] = FOOD_FIELDS;
+
+// No celular só as calorias têm coluna; o resto vai abaixo do nome
+const isDetail = (name: string) => name !== "kcal";
 
 export default function ListFood({
   mealId,
@@ -17,6 +25,8 @@ export default function ListFood({
   foods: Food[];
 }) {
   const { translate, locale } = useI18n();
+  const [editing, setEditing] = useState<Food>();
+  const [isEditing, setIsEditing] = useState(false);
   const [hasDeleteError, setHasDeleteError] = useState(false);
   const [isDeleting, startTransition] = useTransition();
 
@@ -28,63 +38,87 @@ export default function ListFood({
   }
 
   return (
-    <>
-      <CardContent className="min-h-0 flex-1 overflow-y-auto py-1">
-        <div className="grid w-full grid-cols-[minmax(8rem,1fr)_repeat(13,auto)] gap-x-3">
-          <div className="col-span-full grid h-10 grid-cols-subgrid items-center border-b-4 border-solid border-primary px-1">
-            {FOOD_FIELDS.map((field, index) => (
-              <Fragment key={field.name}>
-                {index > 0 && <div className="font-bold">|</div>}
-                <div className="text-sm font-bold uppercase">
-                  {translate(field.label)}
-                </div>
-              </Fragment>
-            ))}
-          </div>
-
-          {foods.map((food) => (
-            <div
-              key={food.id}
-              className="group col-span-full grid h-10 grid-cols-subgrid items-center border-b-2 border-solid border-primary px-1 font-bold hover:bg-accent"
-            >
-              {FOOD_FIELDS.map((field) =>
-                field.name === "name" ? (
-                  <div
-                    key={field.name}
-                    className="truncate group-hover:text-popover-foreground"
-                    title={food.name}
+    <CardContent className="space-y-4">
+      {foods.length === 0 ? (
+        <p className="py-6 text-center text-muted-foreground">
+          {translate("dashboard.diet.noFoods")}
+        </p>
+      ) : (
+        <Table>
+          <thead>
+            <TableRow>
+              <TableHead className="pl-0">{translate(NAME.label)}</TableHead>
+              {VALUES.map(({ name, label }) => (
+                <TableHead
+                  key={name}
+                  className={
+                    isDetail(name) ? "text-right max-md:hidden" : "text-right"
+                  }
+                >
+                  {translate(label)}
+                </TableHead>
+              ))}
+              <TableHead className="w-9 px-0">
+                <span className="sr-only">{translate("common.options")}</span>
+              </TableHead>
+            </TableRow>
+          </thead>
+          <tbody>
+            {foods.map((food) => (
+              <TableRow key={food.id}>
+                <TableCell className="pl-0">
+                  <p className="font-medium wrap-anywhere">{food.name}</p>
+                  <p className="text-xs text-muted-foreground md:hidden">
+                    {VALUES.filter(({ name }) => isDetail(name))
+                      .map(
+                        ({ name, label }) =>
+                          `${translate(label)}: ${food[name].toLocaleString(locale)}`,
+                      )
+                      .join(" · ")}
+                  </p>
+                </TableCell>
+                {VALUES.map(({ name }) => (
+                  <TableCell
+                    key={name}
+                    className={
+                      isDetail(name)
+                        ? "text-right text-muted-foreground tabular-nums max-md:hidden"
+                        : "text-right font-medium tabular-nums"
+                    }
                   >
-                    {food.name}
-                  </div>
-                ) : (
-                  <Fragment key={field.name}>
-                    <div className="group-hover:text-popover-foreground">|</div>
-                    <div className="text-muted-foreground group-hover:text-popover-foreground">
-                      {food[field.name].toLocaleString(locale)}
-                    </div>
-                  </Fragment>
-                ),
-              )}
-              <FoodOptions
-                food={food}
-                disabled={isDeleting}
-                onDelete={handleDelete}
-              />
-            </div>
-          ))}
-        </div>
-      </CardContent>
+                    {food[name].toLocaleString(locale)}
+                  </TableCell>
+                ))}
+                <TableCell className="px-0">
+                  <RowOptions
+                    name={food.name}
+                    disabled={isDeleting}
+                    onEdit={() => {
+                      setEditing(food);
+                      setIsEditing(true);
+                    }}
+                    onDelete={() => handleDelete(food.id)}
+                  />
+                </TableCell>
+              </TableRow>
+            ))}
+          </tbody>
+        </Table>
+      )}
 
       {hasDeleteError && (
-        <p
-          role="alert"
-          className="px-(--card-spacing) text-sm text-destructive"
-        >
-          {translate("diet.detail.food.deleteError")}
-        </p>
+        <AlertMessage>{translate("diet.detail.food.deleteError")}</AlertMessage>
       )}
 
       <NewFoodDialog mealId={mealId} />
-    </>
+
+      {editing && (
+        <EditFoodDialog
+          food={editing}
+          open={isEditing}
+          onOpenChange={setIsEditing}
+        />
+      )}
+    </CardContent>
   );
 }

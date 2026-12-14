@@ -1,12 +1,8 @@
 "use client";
 
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
+import CarouselNav, { CarouselSlide } from "@/components/carousel-nav";
+import { Carousel, CarouselContent } from "@/components/ui/carousel";
+import { useI18n } from "@/i18n/locale-provider";
 import { Meal } from "@/schema/meal";
 import MealCard from "./meal-card";
 
@@ -19,23 +15,26 @@ export default function CarouselMeal({
   selectedIds: Set<string>;
   onToggle: (id: string, checked: boolean) => void;
 }) {
+  const { translate } = useI18n();
+
   return (
-    <div className="flex h-[calc(100vh-15rem)] pl-[5%]">
-      <Carousel className="h-full w-[94%] items-center">
-        <CarouselContent className="h-full">
-          {meals.map((meal) => (
-            <CarouselItem key={meal.id}>
-              <MealCard
-                meal={meal}
-                selected={selectedIds.has(meal.id)}
-                onToggle={onToggle}
-              />
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
-      </Carousel>
-    </div>
+    <Carousel aria-label={translate("diet.detail.title")}>
+      <CarouselNav
+        label={translate("diet.detail.title")}
+        items={meals.map(({ id, name }) => ({ id, title: name }))}
+      />
+
+      <CarouselContent className="items-start">
+        {meals.map((meal, index) => (
+          <CarouselSlide key={meal.id} index={index}>
+            <MealCard
+              meal={meal}
+              selected={selectedIds.has(meal.id)}
+              onToggle={onToggle}
+            />
+          </CarouselSlide>
+        ))}
+      </CarouselContent>
+    </Carousel>
   );
 }

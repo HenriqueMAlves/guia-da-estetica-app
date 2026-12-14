@@ -1,80 +1,68 @@
 "use client";
 
-import { ReactNode, useState, useTransition } from "react";
-import { Trash2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useState, useTransition } from "react";
+import { Dumbbell } from "lucide-react";
+import BoardToolbar from "@/components/board-toolbar";
+import EmptyState from "@/components/empty-state";
 import { Card } from "@/components/ui/card";
+import { useI18n } from "@/i18n/locale-provider";
+import { useSelection } from "@/lib/use-selection";
 import { DailyWorkout } from "@/schema/workout";
 import { deleteWorkoutList } from "../actions";
+import ButtonListCarousel from "./button-list-carousel";
 import CarouselWorkout from "./carousel-workout";
 import ListWorkout from "./list-workout";
+import NewWorkoutDialog from "./new-workout-dialog";
 
 type Props = {
   workouts: DailyWorkout[];
   isCarousel: boolean;
-  deleteLabel: string;
-  toolbar: ReactNode;
 };
 
-export default function WorkoutBoard({
-  workouts,
-  isCarousel,
-  deleteLabel,
-  toolbar,
-}: Props) {
-  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+export default function WorkoutBoard({ workouts, isCarousel }: Props) {
+  const { translate } = useI18n();
+  const { selectedIds, onToggle, clear } = useSelection();
   const [error, setError] = useState<string>();
   const [isPending, startTransition] = useTransition();
-
-  function toggleSelected(id: string, checked: boolean) {
-    setSelectedIds((prev) => {
-      const next = new Set(prev);
-      if (checked) next.add(id);
-      else next.delete(id);
-      return next;
-    });
-  }
 
   function handleDelete() {
     startTransition(async () => {
       const response = await deleteWorkoutList([...selectedIds]);
-      setSelectedIds(new Set());
+      clear();
       setError(response.status === "success" ? undefined : response.message);
     });
   }
 
-  const selection = { selectedIds, onToggle: toggleSelected };
+  if (workouts.length === 0) {
+    return (
+      <Card>
+        <EmptyState
+          icon={Dumbbell}
+          title={translate("workout.empty")}
+          description={translate("workout.emptyHint")}
+        >
+          <NewWorkoutDialog />
+        </EmptyState>
+      </Card>
+    );
+  }
+
+  const View = isCarousel ? CarouselWorkout : ListWorkout;
 
   return (
     <>
-      <Card>
-        <div className="flex gap-2 pl-2 overflow-x-auto">
-          {toolbar}
-          <Button
-            variant="destructive"
-            onClick={handleDelete}
-            disabled={selectedIds.size === 0 || isPending}
-          >
-            <Trash2 className="size-4" />
-            {deleteLabel}
-          </Button>
-        </div>
-        {error && (
-          <p role="alert" className="px-4 text-sm text-destructive">
-            {error}
-          </p>
-        )}
-      </Card>
+      <BoardToolbar
+        selectedCount={selectedIds.size}
+        deleteLabel={translate("workout.deleteSelectedSheets")}
+        isDeleting={isPending}
+        error={error}
+        onDelete={handleDelete}
+      >
+        <NewWorkoutDialog />
+        <ButtonListCarousel isCarousel={isCarousel} />
+      </BoardToolbar>
 
-      <Card className="flex-1">
-        <div className="flex-1">
-          {isCarousel ? (
-            <CarouselWorkout workouts={workouts} {...selection} />
-          ) : (
-            <ListWorkout workouts={workouts} {...selection} />
-          )}
-        </div>
-      </Card>
+      <View workouts={workouts} selectedIds={selectedIds} onToggle={onToggle} />
     </>
   );
 }

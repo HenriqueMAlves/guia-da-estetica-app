@@ -4,6 +4,35 @@ export const es: Dictionary = {
   common: {
     logout: "Salir",
     loading: "Cargando...",
+    appName: "Guia da Estética",
+    close: "Cerrar",
+    cancel: "Cancelar",
+    delete: "Eliminar",
+    edit: "Editar",
+    options: "Opciones",
+    optional: "opcional",
+    previous: "Anterior",
+    next: "Siguiente",
+    skipToContent: "Saltar al contenido",
+    confirmDelete: {
+      one: "¿Eliminar {name}?",
+      many: "¿Eliminar los elementos seleccionados ({value})?",
+      description: "Esta acción no se puede deshacer.",
+    },
+  },
+  errors: {
+    home: "Ir al dashboard",
+    unexpected: {
+      title: "Algo salió mal",
+      description:
+        "No se pudo cargar esta página. Verifica tu conexión e inténtalo de nuevo.",
+      retry: "Intentar de nuevo",
+    },
+    notFound: {
+      title: "Página no encontrada",
+      description:
+        "La dirección puede ser incorrecta o la página ya no existe.",
+    },
   },
   language: {
     label: "Idioma",
@@ -12,12 +41,15 @@ export const es: Dictionary = {
     toggle: "Cambiar tema",
   },
   sidebar: {
-    title: "Menú",
+    nav: "Navegación principal",
     open: "Abrir menú",
     close: "Cerrar menú",
   },
   auth: {
     login: {
+      tagline: "Entrenamiento, dieta y medidas en un solo lugar.",
+      showPassword: "Mostrar contraseña",
+      hidePassword: "Ocultar contraseña",
       title: "Iniciar sesión",
       description: "Accede a tu cuenta para continuar",
       email: "Correo electrónico",
@@ -30,28 +62,57 @@ export const es: Dictionary = {
   dashboard: {
     title: "Panel",
     welcome: "Hola, {name}",
-    stats: {
-      users: "Usuarios",
-      sessions: "Sesiones activas",
+    welcomeAnonymous: "¡Hola!",
+    loadError: "No se pudieron cargar estos datos.",
+    viewAll: "Ver todo",
+    kpi: {
+      label: "Resumen",
+      noMetrics: "Sin medidas registradas",
+      firstRecord: "Primer registro",
+      change: "{value} desde el registro anterior",
+      bmi: "IMC",
+      bmiReference: "Referencia de la OMS para adultos: 18,5 a 24,9",
+      bmiFormula: "Peso dividido por la altura al cuadrado",
+      trainingDays: "Días de entrenamiento",
+      perWeek: "por semana",
+      exercises: "{value} ejercicios en total",
     },
-    settings: {
-      title: "Configuración",
-      name: "Nombre",
-      namePlaceholder: "Tu nombre",
-      role: "Perfil",
-      roles: {
-        viewer: "Visualizador",
-        editor: "Editor",
-        admin: "Administrador",
-      },
-      active: "Cuenta activa",
-      save: "Guardar",
+    workout: {
+      title: "Entrenamiento de la semana",
+      week: "Días de la semana",
+      today: "Hoy, {day}",
+      rest: "Día libre",
+      hasWorkout: "con entrenamiento",
+      next: "Próximo entrenamiento: {day}, {title}",
+      noExercises: "Ningún ejercicio registrado en este entrenamiento.",
+    },
+    diet: {
+      title: "Dieta",
+      select: "Elegir dieta",
+      kcalPerDay: "kcal por día",
+      protein: "Proteína",
+      carb: "Carbohidratos",
+      fat: "Grasa",
+      shareHint: "Porcentaje de las calorías que aporta cada macro.",
+      noFoods: "Ningún alimento registrado.",
+    },
+    period: {
+      label: "Período",
+      month: "30 días",
+      quarter: "90 días",
+      year: "1 año",
+      all: "Todo",
+      empty: "Ningún registro en este período.",
     },
   },
   workout: {
     title: "Entrenamiento",
-    displayList: "Mostrar lista",
-    displayCarousel: "Mostrar carrusel",
+    viewMode: "Modo de visualización",
+    displayList: "Lista",
+    displayCarousel: "Carrusel",
+    empty: "Ningún entrenamiento registrado",
+    emptyHint: "Crea tu primera hoja de entrenamiento y agrega los ejercicios.",
+    exerciseCount: "Ejercicios: {value}",
     newSheet: "Nueva Hoja de Entrenamiento",
     deleteSelectedSheets: "Eliminar hojas seleccionadas",
     form: {
@@ -62,7 +123,8 @@ export const es: Dictionary = {
       observation: "Observación",
       save: "Guardar",
       discard: "Descartar",
-      error: "No fue posible guardar la hoja de entrenamiento. Inténtalo de nuevo.",
+      error:
+        "No fue posible guardar la hoja de entrenamiento. Inténtalo de nuevo.",
     },
     editSheet: {
       title: "Editar hoja de entrenamiento",
@@ -78,12 +140,14 @@ export const es: Dictionary = {
     newExercise: {
       description: "Completa los datos del nuevo ejercicio.",
       submit: "Añadir ejercicio",
-      error: "No fue posible añadir el ejercicio. Revisa los datos e inténtalo de nuevo.",
+      error:
+        "No fue posible añadir el ejercicio. Revisa los datos e inténtalo de nuevo.",
     },
     editExercise: {
       title: "Editar ejercicio",
       description: "Modifica los datos del ejercicio.",
-      error: "No fue posible editar el ejercicio. Revisa los datos e inténtalo de nuevo.",
+      error:
+        "No fue posible editar el ejercicio. Revisa los datos e inténtalo de nuevo.",
     },
     deleteExercise: {
       error: "No fue posible eliminar el ejercicio. Inténtalo de nuevo.",
@@ -104,13 +168,10 @@ export const es: Dictionary = {
     deleteSelected: "Eliminar dietas seleccionadas",
     open: "Abrir dieta",
     empty: "No hay dietas registradas.",
+    emptyHint: "Crea una dieta para organizar tus comidas y calorías.",
     detail: {
       title: "Detalle de la dieta",
-      options: {
-        label: "Opciones",
-        edit: "Editar",
-        delete: "Eliminar",
-      },
+      back: "Volver a las dietas",
       meal: {
         new: "Nueva Comida",
         newDescription: "Completa los datos de la nueva comida.",
@@ -119,7 +180,9 @@ export const es: Dictionary = {
         name: "Nombre",
         deleteSelected: "Eliminar comidas seleccionadas",
         empty: "No hay comidas registradas.",
-        saveError: "No fue posible guardar la comida. Revisa los datos e inténtalo de nuevo.",
+        emptyHint: "Agrega la primera comida para armar la dieta.",
+        saveError:
+          "No fue posible guardar la comida. Revisa los datos e inténtalo de nuevo.",
         deleteError: "No fue posible eliminar las comidas. Inténtalo de nuevo.",
       },
       food: {
@@ -134,7 +197,8 @@ export const es: Dictionary = {
         carb: "Carbohidratos (g)",
         fat: "Grasa (g)",
         kcal: "Kcal",
-        saveError: "No fue posible guardar el alimento. Revisa los datos e inténtalo de nuevo.",
+        saveError:
+          "No fue posible guardar el alimento. Revisa los datos e inténtalo de nuevo.",
         deleteError: "No fue posible eliminar el alimento. Inténtalo de nuevo.",
       },
     },
@@ -176,14 +240,15 @@ export const es: Dictionary = {
     },
     form: {
       title: "Registrar medidas",
-      description: "Ingresa tus medidas en números enteros. La grasa corporal se estima a partir de ellas.",
+      description:
+        "Ingresa tus medidas en números enteros. La grasa corporal se estima a partir de ellas.",
       genderPlaceholder: "Selecciona el sexo",
       years: "años",
-      optional: "opcional",
       lastValue: "Último: {value}",
       save: "Guardar medidas",
       success: "Medidas guardadas.",
-      error: "No se pudieron guardar las medidas. Revisa los datos e inténtalo de nuevo.",
+      error:
+        "No se pudieron guardar las medidas. Revisa los datos e inténtalo de nuevo.",
       waistError: "La cintura debe ser mayor que el cuello.",
     },
     chart: {

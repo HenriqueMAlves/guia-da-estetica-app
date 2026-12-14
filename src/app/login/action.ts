@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { loginPost } from "../api/auth/login/route";
 
-export type LoginState = { error: boolean } | null;
+export type LoginState = { error: boolean; email: string } | null;
 
 export async function login(
   _prev: LoginState,
@@ -14,7 +14,7 @@ export async function login(
 
   const ok = await authenticate(email, password);
 
-  if (!ok) return { error: true };
+  if (!ok) return { error: true, email };
 
   redirect("/dashboard");
 }

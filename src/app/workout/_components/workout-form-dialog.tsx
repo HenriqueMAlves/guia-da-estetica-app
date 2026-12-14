@@ -1,6 +1,8 @@
 "use client";
 
 import { FormEvent, ReactNode, useState, useTransition } from "react";
+import AlertMessage from "@/components/alert-message";
+import FieldLabel from "@/components/field-label";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -13,7 +15,6 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -79,9 +80,9 @@ export default function WorkoutFormDialog({
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor={`title-${formId}`}>
+            <FieldLabel htmlFor={`title-${formId}`}>
               {translate("workout.form.title")}
-            </Label>
+            </FieldLabel>
             <Input
               id={`title-${formId}`}
               name="title"
@@ -91,9 +92,9 @@ export default function WorkoutFormDialog({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor={`weekday-${formId}`}>
+            <FieldLabel htmlFor={`weekday-${formId}`}>
               {translate("workout.form.weekday")}
-            </Label>
+            </FieldLabel>
             <Select name="weekday" defaultValue={workout?.weekday} required>
               <SelectTrigger id={`weekday-${formId}`} className="w-full">
                 <SelectValue
@@ -111,9 +112,9 @@ export default function WorkoutFormDialog({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor={`observation-${formId}`}>
+            <FieldLabel htmlFor={`observation-${formId}`} optional>
               {translate("workout.form.observation")}
-            </Label>
+            </FieldLabel>
             <Input
               id={`observation-${formId}`}
               name="observation"
@@ -121,11 +122,7 @@ export default function WorkoutFormDialog({
             />
           </div>
 
-          {error && (
-            <p role="alert" className="text-sm text-destructive">
-              {error}
-            </p>
-          )}
+          {error && <AlertMessage>{error}</AlertMessage>}
 
           <DialogFooter>
             <DialogClose asChild>
@@ -133,7 +130,7 @@ export default function WorkoutFormDialog({
                 {translate("workout.form.discard")}
               </Button>
             </DialogClose>
-            <Button type="submit" disabled={isPending}>
+            <Button type="submit" isLoading={isPending}>
               {translate("workout.form.save")}
             </Button>
           </DialogFooter>

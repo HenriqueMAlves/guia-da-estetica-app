@@ -10,55 +10,58 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useI18n } from "@/i18n/locale-provider";
-import { Food } from "@/schema/food";
-import EditFoodDialog from "../_food/edit-food-dialog";
+import ConfirmDeleteDialog from "./confirm-delete-dialog";
 
-export default function FoodOptions({
-  food,
-  disabled,
-  onDelete,
-}: {
-  food: Food;
+type Props = {
+  name: string;
   disabled: boolean;
-  onDelete: (foodId: string) => void;
-}) {
+  onEdit: () => void;
+  onDelete: () => void;
+};
+
+export default function RowOptions({
+  name,
+  disabled,
+  onEdit,
+  onDelete,
+}: Props) {
   const { translate } = useI18n();
-  const [isEditing, setIsEditing] = useState(false);
+  const [isConfirming, setIsConfirming] = useState(false);
 
   return (
-    <div className="flex justify-end">
+    <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button
             variant="ghost"
             size="icon"
-            className="size-8"
-            aria-label={translate("diet.detail.options.label")}
+            aria-label={`${translate("common.options")}: ${name}`}
           >
             <MoreHorizontal className="size-4" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuItem onClick={() => setIsEditing(true)}>
-            <Pencil className="mr-2 size-4" />
-            {translate("diet.detail.options.edit")}
+          <DropdownMenuItem onClick={onEdit}>
+            <Pencil />
+            {translate("common.edit")}
           </DropdownMenuItem>
           <DropdownMenuItem
-            className="text-destructive focus:text-destructive"
+            variant="destructive"
             disabled={disabled}
-            onClick={() => onDelete(food.id)}
+            onClick={() => setIsConfirming(true)}
           >
-            <Trash2 className="mr-2 size-4" />
-            {translate("diet.detail.options.delete")}
+            <Trash2 />
+            {translate("common.delete")}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <EditFoodDialog
-        food={food}
-        open={isEditing}
-        onOpenChange={setIsEditing}
+      <ConfirmDeleteDialog
+        open={isConfirming}
+        onOpenChange={setIsConfirming}
+        title={translate("common.confirmDelete.one", { name })}
+        onConfirm={onDelete}
       />
-    </div>
+    </>
   );
 }

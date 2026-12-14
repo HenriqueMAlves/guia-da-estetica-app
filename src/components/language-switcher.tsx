@@ -18,7 +18,11 @@ export function LanguageSwitcher() {
       value={locale}
       onValueChange={(value) => setLocale(value as Locale)}
     >
-      <SelectTrigger aria-label={translate("language.label")} className="w-15">
+      <SelectTrigger
+        size="sm"
+        aria-label={translate("language.label")}
+        className="w-18"
+      >
         <SelectValue />
       </SelectTrigger>
       <SelectContent

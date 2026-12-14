@@ -1,12 +1,17 @@
+import type { Metadata } from "next";
+import AlertMessage from "@/components/alert-message";
+import PageShell from "@/components/page-shell";
 import { getTranslations } from "@/i18n/server";
-import { getWorkoutByUserId, logout } from "./actions";
-import DefaultHeader from "@/components/default-header";
-import { Card } from "@/components/ui/card";
-import ButtonListCarousel from "./_components/button-list-carousel";
-import NewWorkoutDialog from "./_components/new-workout-dialog";
+import { sortByWeekday } from "../dashboard/_components/week";
 import WorkoutBoard from "./_components/workout-board";
+import { getWorkoutByUserId } from "./actions";
 
 export const instant = false;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { translate } = await getTranslations();
+  return { title: translate("workout.title") };
+}
 
 export default async function WorkoutPage({
   searchParams,
@@ -15,44 +20,18 @@ export default async function WorkoutPage({
 }) {
   const { translate } = await getTranslations();
   const isCarousel = (await searchParams).view !== "list";
-
-  const listCarouselText = {
-    displayList: translate("workout.displayList"),
-    displayCarousel: translate("workout.displayCarousel"),
-  };
-
   const workoutsResponse = await getWorkoutByUserId();
-  const workouts = workoutsResponse.data ?? [];
 
   return (
-    <main className="flex min-h-screen flex-col space-y-6 p-6">
-      <header className="flex items-center justify-between">
-        <DefaultHeader
-          logout={logout}
-          logoutPlaceholder={translate("common.logout")}
-          title={translate("workout.title")}
-        />
-      </header>
-
+    <PageShell title={translate("workout.title")}>
       {workoutsResponse.status !== "success" ? (
-        <Card>
-          <p role="alert" className="p-6 text-sm text-destructive">
-            {workoutsResponse.message}
-          </p>
-        </Card>
+        <AlertMessage>{workoutsResponse.message}</AlertMessage>
       ) : (
         <WorkoutBoard
-          workouts={workouts}
+          workouts={sortByWeekday(workoutsResponse.data ?? [])}
           isCarousel={isCarousel}
-          deleteLabel={translate("workout.deleteSelectedSheets")}
-          toolbar={
-            <>
-              <ButtonListCarousel listCarouselText={listCarouselText} />
-              <NewWorkoutDialog />
-            </>
-          }
         />
       )}
-    </main>
+    </PageShell>
   );
 }

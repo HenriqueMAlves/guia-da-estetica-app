@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { ComponentProps, useState } from "react";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,14 +15,16 @@ import { useI18n } from "@/i18n/locale-provider";
 import { createDiet } from "../actions";
 import DietForm from "./diet-form";
 
-export default function NewDietDialog() {
+export default function NewDietDialog({
+  variant,
+}: Pick<ComponentProps<typeof Button>, "variant">) {
   const { translate } = useI18n();
   const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="default">
+        <Button variant={variant}>
           <Plus className="size-4" />
           {translate("diet.new")}
         </Button>
