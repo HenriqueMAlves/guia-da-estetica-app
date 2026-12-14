@@ -19,12 +19,12 @@ import {
 export async function getWorkoutByUserId(): Promise<
   IStandardApiResponse<DailyWorkout[]>
 > {
-  const { token, userId } = await requireSession();
+  const { token } = await requireSession();
 
   try {
     return await workoutGet(token, {
       filter: {
-        where: { userId, active: true },
+        where: { active: true },
         include: {
           exercises: { where: { active: true }, orderBy: { createdAt: "asc" } },
         },
@@ -39,13 +39,12 @@ export async function getWorkoutByUserId(): Promise<
 export async function createWorkout(
   formData: FormData,
 ): Promise<IStandardApiResponse<DailyWorkout>> {
-  const { token, userId } = await requireSession();
+  const { token } = await requireSession();
 
   const parsed = dailyWorkoutSchema.safeParse({
     title: formData.get("title"),
     weekday: formData.get("weekday"),
     observation: formData.get("observation") || undefined,
-    userId,
   });
   if (!parsed.success) {
     return {

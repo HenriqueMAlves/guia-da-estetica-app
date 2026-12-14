@@ -18,9 +18,9 @@ export async function bodyMetricsGet(token: string, query?: ApiQueryParams) {
   return result;
 }
 
-export async function bodyMetricsUserAverage(token: string, userId: string) {
+export async function bodyMetricsUserAverage(token: string) {
   const result = await apiFetch<IStandardApiResponse<BodyMetricsAverage>>(
-    `/body-metrics/user-average/${userId}`,
+    "/body-metrics/user-average",
     {
       method: "GET",
       token,

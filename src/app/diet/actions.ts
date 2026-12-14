@@ -10,12 +10,12 @@ import { dietCreate, dietDelete, dietGet } from "../api/diet/route";
 export async function getDietByUserId(): Promise<
   IStandardApiResponse<DietDetail[]>
 > {
-  const { token, userId } = await requireSession();
+  const { token } = await requireSession();
 
   try {
     return await dietGet(token, {
       filter: {
-        where: { userId, active: true },
+        where: { active: true },
         orderBy: { createdAt: "asc" },
       },
     });
@@ -28,7 +28,7 @@ export async function getDietByUserId(): Promise<
 export async function createDiet(
   formData: FormData,
 ): Promise<IStandardApiResponse<Diet>> {
-  const { token, userId } = await requireSession();
+  const { token } = await requireSession();
 
   const goal = formData.get("diet_goal");
   const parsed = dietSchema.safeParse({
@@ -36,7 +36,6 @@ export async function createDiet(
     diet_goal: goal,
     percent_goal: goal === "MAINTENANCE" ? 0 : formData.get("percent_goal"),
     observation: formData.get("observation") || undefined,
-    userId,
   });
   if (!parsed.success) {
     return {

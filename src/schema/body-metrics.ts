@@ -51,7 +51,6 @@ export const bodyMetricsSchema = z
     waist: measure("waist"),
     neck: measure("neck"),
     hip: measure("hip").nullable(),
-    userId: z.string().trim().min(1, "User ID is required"),
   })
   .refine((data) => data.waist > data.neck, {
     path: ["waist"],

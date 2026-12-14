@@ -9,11 +9,11 @@ import { dietGet } from "../api/diet/route";
 export async function getDietDetail(
   dietId: string,
 ): Promise<IStandardApiResponse<DietDetail>> {
-  const { token, userId } = await requireSession();
+  const { token } = await requireSession();
 
   try {
     const { data, ...response } = await dietGet(token, {
-      filter: { where: { id: dietId, userId, active: true } },
+      filter: { where: { id: dietId, active: true } },
     });
     const diet = data?.[0];
 

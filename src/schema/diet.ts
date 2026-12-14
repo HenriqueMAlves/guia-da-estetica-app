@@ -25,7 +25,6 @@ export const dietSchema = z.object({
   percent_goal: z.coerce.number().int().min(0).max(100),
   observation: z.string().trim().optional(),
   active: z.boolean().default(true),
-  userId: z.string().trim().min(1, "User ID is required"),
 });
 
 export type DietInput = z.infer<typeof dietSchema>;

@@ -18,11 +18,11 @@ import {
 export async function getBodyMetricsByUserId(): Promise<
   IStandardApiResponse<BodyMetrics[]>
 > {
-  const { token, userId } = await requireSession();
+  const { token } = await requireSession();
 
   try {
     return await bodyMetricsGet(token, {
-      filter: { where: { userId }, orderBy: { createdAt: "asc" } },
+      filter: { orderBy: { createdAt: "asc" } },
     });
   } catch (error) {
     if (error instanceof ApiError) return toErrorResponse(error);
@@ -33,10 +33,10 @@ export async function getBodyMetricsByUserId(): Promise<
 export async function getBodyMetricsAverage(): Promise<
   IStandardApiResponse<BodyMetricsAverage>
 > {
-  const { token, userId } = await requireSession();
+  const { token } = await requireSession();
 
   try {
-    return await bodyMetricsUserAverage(token, userId);
+    return await bodyMetricsUserAverage(token);
   } catch (error) {
     if (error instanceof ApiError) return toErrorResponse(error);
     throw error;
@@ -46,7 +46,7 @@ export async function getBodyMetricsAverage(): Promise<
 export async function createBodyMetrics(
   formData: FormData,
 ): Promise<IStandardApiResponse<BodyMetrics>> {
-  const { token, userId } = await requireSession();
+  const { token } = await requireSession();
 
   const parsed = bodyMetricsSchema.safeParse({
     age: formData.get("age"),
@@ -56,7 +56,6 @@ export async function createBodyMetrics(
     waist: formData.get("waist"),
     neck: formData.get("neck"),
     hip: formData.get("hip") || null,
-    userId,
   });
   if (!parsed.success) {
     return {
