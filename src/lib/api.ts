@@ -24,15 +24,15 @@ export interface IStandardApiResponse<T = unknown> {
 
 export type ApiQueryParams = {
   filter: {
-    where?: Record<string, any>;
-    orderBy?: Record<string, any>;
-    select?: Record<string, any>;
-    include?: Record<string, any>;
-    omit?: Record<string, any>;
-    distinct?: Record<string, any>;
-    cursor?: Record<string, any>;
-    take?: Record<string, any>;
-    skip?: Record<string, any>;
+    where?: Record<string, unknown>;
+    orderBy?: Record<string, unknown>;
+    select?: Record<string, unknown>;
+    include?: Record<string, unknown>;
+    omit?: Record<string, unknown>;
+    distinct?: Record<string, unknown>;
+    cursor?: Record<string, unknown>;
+    take?: Record<string, unknown>;
+    skip?: Record<string, unknown>;
   };
 };
 
@@ -97,15 +97,6 @@ async function parseBody(response: Response): Promise<unknown> {
   } catch {
     return text;
   }
-}
-
-function extractMessage(body: unknown, fallback: string): string {
-  if (body && typeof body === "object" && "message" in body) {
-    const { message } = body as { message: unknown };
-    if (typeof message === "string") return message;
-    if (Array.isArray(message)) return message.join(", ");
-  }
-  return fallback || "Request failed with an unknown error";
 }
 
 function getQueryParams(url: URL, query?: ApiQueryParams): URL {

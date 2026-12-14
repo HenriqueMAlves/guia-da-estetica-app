@@ -99,6 +99,8 @@ function Carousel({
 
   React.useEffect(() => {
     if (!api) return;
+    // Reads the initial state from Embla, which only exists after mount
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     onSelect(api);
     api.on("reInit", onSelect);
     api.on("select", onSelect);
