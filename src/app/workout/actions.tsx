@@ -1,7 +1,5 @@
 "use server";
 
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
 import { refresh } from "next/cache";
 import { z } from "zod";
 import { ApiError, IStandardApiResponse, toErrorResponse } from "@/lib/api";
@@ -17,11 +15,6 @@ import {
   workoutGet,
   workoutUpdate,
 } from "../api/workout/route";
-
-export async function logout() {
-  (await cookies()).delete("access_token");
-  redirect("/login");
-}
 
 export async function getWorkoutByUserId(): Promise<
   IStandardApiResponse<DailyWorkout[]>

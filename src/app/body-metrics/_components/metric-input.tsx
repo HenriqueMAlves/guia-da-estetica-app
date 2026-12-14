@@ -1,14 +1,14 @@
 "use client";
 
+import FieldLabel from "@/components/field-label";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { BODY_METRICS_LIMITS } from "@/schema/body-metrics";
 
 type Props = {
   name: keyof typeof BODY_METRICS_LIMITS;
   label: string;
   unit: string;
-  optionalLabel?: string;
+  optional?: boolean;
   defaultValue?: number;
   placeholder?: string;
 };
@@ -17,20 +17,15 @@ export default function MetricInput({
   name,
   label,
   unit,
-  optionalLabel,
+  optional,
   defaultValue,
   placeholder,
 }: Props) {
   return (
     <div className="space-y-2">
-      <Label htmlFor={name}>
+      <FieldLabel htmlFor={name} optional={optional}>
         {label}
-        {optionalLabel && (
-          <span className="font-normal text-muted-foreground">
-            ({optionalLabel})
-          </span>
-        )}
-      </Label>
+      </FieldLabel>
       <div className="relative">
         <Input
           id={name}
@@ -39,10 +34,10 @@ export default function MetricInput({
           inputMode="numeric"
           step={1}
           {...BODY_METRICS_LIMITS[name]}
-          required={!optionalLabel}
+          required={!optional}
           defaultValue={defaultValue}
           placeholder={placeholder}
-          className="h-10 pr-14"
+          className="pr-14"
         />
         <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-muted-foreground">
           {unit}

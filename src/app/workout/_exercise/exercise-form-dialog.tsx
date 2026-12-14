@@ -1,6 +1,8 @@
 "use client";
 
 import { FormEvent, ReactNode, useState, useTransition } from "react";
+import AlertMessage from "@/components/alert-message";
+import FieldLabel from "@/components/field-label";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -13,7 +15,6 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useI18n } from "@/i18n/locale-provider";
 import { IStandardApiResponse } from "@/lib/api";
 import { Exercise } from "@/schema/exercise";
@@ -83,29 +84,34 @@ export default function ExerciseFormDialog({
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {FIELDS.map((field) => {
-            const id = `${field.name}-${formId}`;
+          <div className="grid grid-cols-2 gap-4">
+            {FIELDS.map((field) => {
+              const id = `${field.name}-${formId}`;
+              const isNumber = field.name === "rest_time";
+              const isOptional = isNumber || field.name === "observation";
+              const isShort = ["sets", "reps"].includes(field.name);
 
-            return (
-              <div key={field.name} className="space-y-2">
-                <Label htmlFor={id}>{translate(field.label)}</Label>
-                <Input
-                  id={id}
-                  name={field.name}
-                  defaultValue={exercise?.[field.name] ?? ""}
-                  {...(field.name === "rest_time"
-                    ? { type: "number", min: 0, step: 1 }
-                    : { required: field.name !== "observation" })}
-                />
-              </div>
-            );
-          })}
+              return (
+                <div
+                  key={field.name}
+                  className={isShort ? "space-y-2" : "col-span-2 space-y-2"}
+                >
+                  <FieldLabel htmlFor={id} optional={isOptional}>
+                    {translate(field.label)}
+                  </FieldLabel>
+                  <Input
+                    id={id}
+                    name={field.name}
+                    defaultValue={exercise?.[field.name] ?? ""}
+                    required={!isOptional}
+                    {...(isNumber && { type: "number", min: 0, step: 1 })}
+                  />
+                </div>
+              );
+            })}
+          </div>
 
-          {hasError && (
-            <p role="alert" className="text-sm text-destructive">
-              {errorMessage}
-            </p>
-          )}
+          {hasError && <AlertMessage>{errorMessage}</AlertMessage>}
 
           <DialogFooter>
             <DialogClose asChild>
@@ -113,7 +119,7 @@ export default function ExerciseFormDialog({
                 {translate("workout.form.discard")}
               </Button>
             </DialogClose>
-            <Button type="submit" disabled={isPending}>
+            <Button type="submit" isLoading={isPending}>
               {translate("workout.form.save")}
             </Button>
           </DialogFooter>

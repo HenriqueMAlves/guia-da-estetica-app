@@ -1,3 +1,4 @@
+import AlertMessage from "@/components/alert-message";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getTranslations } from "@/i18n/server";
 
@@ -10,9 +11,7 @@ export default async function LoadErrorCard({ title }: { title: string }) {
         <CardTitle>{title}</CardTitle>
       </CardHeader>
       <CardContent>
-        <p role="alert" className="text-destructive">
-          {translate("dashboard.loadError")}
-        </p>
+        <AlertMessage>{translate("dashboard.loadError")}</AlertMessage>
       </CardContent>
     </Card>
   );

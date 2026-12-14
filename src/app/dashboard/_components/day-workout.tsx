@@ -1,6 +1,7 @@
 "use client";
 
 import { Coffee } from "lucide-react";
+import EmptyState from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n/locale-provider";
 import { activeByCreation } from "@/lib/active-items";
@@ -21,11 +22,7 @@ export default function DayWorkout({ workouts, weekday, onSelect }: Props) {
     const next = getNextTrainingDay(workouts, weekday);
 
     return (
-      <div className="flex flex-col items-center gap-3 py-10 text-center">
-        <Coffee className="size-8 text-primary" />
-        <p className="text-lg font-semibold">
-          {translate("dashboard.workout.rest")}
-        </p>
+      <EmptyState icon={Coffee} title={translate("dashboard.workout.rest")}>
         {next && (
           <Button variant="outline" onClick={() => onSelect(next)}>
             {translate("dashboard.workout.next", {
@@ -34,7 +31,7 @@ export default function DayWorkout({ workouts, weekday, onSelect }: Props) {
             })}
           </Button>
         )}
-      </div>
+      </EmptyState>
     );
   }
 
@@ -54,7 +51,7 @@ function WorkoutExercises({ workout }: { workout: DailyWorkout }) {
   return (
     <section>
       <div className="mb-2">
-        <h3 className="text-xl font-semibold">{workout.title}</h3>
+        <h3 className="text-lg font-semibold">{workout.title}</h3>
         {workout.observation && (
           <p className="text-muted-foreground">{workout.observation}</p>
         )}
@@ -69,9 +66,9 @@ function WorkoutExercises({ workout }: { workout: DailyWorkout }) {
         {exercises.map((exercise, i) => (
           <li
             key={exercise.id}
-            className="flex items-center gap-3 border-b border-foreground/10 py-2.5 last:border-0"
+            className="flex items-center gap-3 border-b py-2.5 last:border-0"
           >
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-semibold">
+            <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand/15 text-xs font-semibold">
               {i + 1}
             </span>
             <div className="min-w-0">

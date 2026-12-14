@@ -27,15 +27,15 @@ export default function KpiCard({
       href={href}
       className="group rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <Card className="h-full gap-3 px-4 transition-all group-hover:-translate-y-0.5 group-hover:shadow-lg group-hover:ring-primary">
+      <Card className="h-full gap-3 px-4 transition-shadow group-hover:shadow-md group-hover:ring-brand">
         <div className="flex items-center gap-2 text-muted-foreground">
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand/15 text-brand">
             <Icon className="size-4" />
           </span>
           {label}
         </div>
         <div className="flex items-end justify-between gap-2">
-          <p className="text-3xl font-semibold">
+          <p className="text-2xl font-semibold sm:text-3xl">
             {value ?? "—"}
             {value && unit && (
               <span className="ml-1 text-sm font-normal text-muted-foreground">
@@ -43,7 +43,11 @@ export default function KpiCard({
               </span>
             )}
           </p>
-          {trend && <Sparkline {...trend} />}
+          {trend && (
+            <div className="max-sm:hidden">
+              <Sparkline {...trend} />
+            </div>
+          )}
         </div>
         <p className="text-xs text-muted-foreground">{detail}</p>
       </Card>

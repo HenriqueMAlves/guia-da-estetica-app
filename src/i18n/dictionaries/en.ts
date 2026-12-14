@@ -4,6 +4,34 @@ export const en: Dictionary = {
   common: {
     logout: "Log out",
     loading: "Loading...",
+    appName: "Guia da Estética",
+    close: "Close",
+    cancel: "Cancel",
+    delete: "Delete",
+    edit: "Edit",
+    options: "Options",
+    optional: "optional",
+    previous: "Previous",
+    next: "Next",
+    skipToContent: "Skip to content",
+    confirmDelete: {
+      one: "Delete {name}?",
+      many: "Delete selected items ({value})?",
+      description: "This action cannot be undone.",
+    },
+  },
+  errors: {
+    home: "Go to the dashboard",
+    unexpected: {
+      title: "Something went wrong",
+      description:
+        "This page could not be loaded. Check your connection and try again.",
+      retry: "Try again",
+    },
+    notFound: {
+      title: "Page not found",
+      description: "The address may be wrong or the page no longer exists.",
+    },
   },
   language: {
     label: "Language",
@@ -12,12 +40,15 @@ export const en: Dictionary = {
     toggle: "Toggle theme",
   },
   sidebar: {
-    title: "Menu",
+    nav: "Main navigation",
     open: "Open menu",
     close: "Close menu",
   },
   auth: {
     login: {
+      tagline: "Workouts, diet and measurements in one place.",
+      showPassword: "Show password",
+      hidePassword: "Hide password",
       title: "Sign in",
       description: "Access your account to continue",
       email: "Email",
@@ -72,28 +103,15 @@ export const en: Dictionary = {
       all: "All",
       empty: "No entries in this period.",
     },
-    stats: {
-      users: "Users",
-      sessions: "Active sessions",
-    },
-    settings: {
-      title: "Settings",
-      name: "Name",
-      namePlaceholder: "Your name",
-      role: "Role",
-      roles: {
-        viewer: "Viewer",
-        editor: "Editor",
-        admin: "Administrator",
-      },
-      active: "Active account",
-      save: "Save",
-    },
   },
   workout: {
     title: "Workout",
-    displayList: "Display list",
-    displayCarousel: "Display carousel",
+    viewMode: "View mode",
+    displayList: "List",
+    displayCarousel: "Carousel",
+    empty: "No workouts yet",
+    emptyHint: "Create your first workout sheet and add exercises to it.",
+    exerciseCount: "Exercises: {value}",
     newSheet: "New Workout Sheet",
     deleteSelectedSheets: "Delete selected sheets",
     form: {
@@ -146,13 +164,10 @@ export const en: Dictionary = {
     deleteSelected: "Delete selected diets",
     open: "Open diet",
     empty: "No diets yet.",
+    emptyHint: "Create a diet to organize your meals and calories.",
     detail: {
       title: "Diet details",
-      options: {
-        label: "Options",
-        edit: "Edit",
-        delete: "Delete",
-      },
+      back: "Back to diets",
       meal: {
         new: "New Meal",
         newDescription: "Fill in the details of the new meal.",
@@ -161,6 +176,7 @@ export const en: Dictionary = {
         name: "Name",
         deleteSelected: "Delete selected meals",
         empty: "No meals yet.",
+        emptyHint: "Add the first meal to build this diet.",
         saveError: "Could not save the meal. Check the data and try again.",
         deleteError: "Could not delete the meals. Please try again.",
       },
@@ -218,10 +234,10 @@ export const en: Dictionary = {
     },
     form: {
       title: "Log measurements",
-      description: "Enter your measurements as whole numbers. Body fat is estimated from them.",
+      description:
+        "Enter your measurements as whole numbers. Body fat is estimated from them.",
       genderPlaceholder: "Select the sex",
       years: "years",
-      optional: "optional",
       lastValue: "Last: {value}",
       save: "Save measurements",
       success: "Measurements saved.",

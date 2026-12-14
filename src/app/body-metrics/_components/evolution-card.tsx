@@ -1,6 +1,8 @@
 "use client";
 
 import { ReactNode, useEffect, useRef, useState } from "react";
+import { ChartLine } from "lucide-react";
+import EmptyState from "@/components/empty-state";
 import {
   Card,
   CardAction,
@@ -63,9 +65,10 @@ export default function EvolutionCard({
       <CardContent>
         <div ref={containerRef} className="min-h-24 space-y-4">
           {points.length === 0 && (
-            <p className="py-8 text-center text-muted-foreground">
-              {emptyMessage ?? translate("bodyMetrics.chart.empty")}
-            </p>
+            <EmptyState
+              icon={ChartLine}
+              title={emptyMessage ?? translate("bodyMetrics.chart.empty")}
+            />
           )}
           {/* Só após medir a largura: as datas dependem do fuso do navegador */}
           {points.length > 0 && width > 0 && (

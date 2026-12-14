@@ -1,10 +1,11 @@
 "use client";
 
 import { FormEvent, useState, useTransition } from "react";
+import AlertMessage from "@/components/alert-message";
+import FieldLabel from "@/components/field-label";
 import { Button } from "@/components/ui/button";
 import { DialogClose, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -42,12 +43,14 @@ export default function DietForm({ onSave, onSuccess }: Props) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="space-y-2">
-        <Label htmlFor="title">{translate("diet.form.title")}</Label>
+        <FieldLabel htmlFor="title">{translate("diet.form.title")}</FieldLabel>
         <Input id="title" name="title" required />
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="diet_goal">{translate("diet.form.goal")}</Label>
+        <FieldLabel htmlFor="diet_goal">
+          {translate("diet.form.goal")}
+        </FieldLabel>
         <Select name="diet_goal" value={goal} onValueChange={setGoal} required>
           <SelectTrigger id="diet_goal" className="w-full">
             <SelectValue placeholder={translate("diet.form.goalPlaceholder")} />
@@ -64,7 +67,9 @@ export default function DietForm({ onSave, onSuccess }: Props) {
 
       {goal !== "MAINTENANCE" && (
         <div className="space-y-2">
-          <Label htmlFor="percent_goal">{translate("diet.form.percent")}</Label>
+          <FieldLabel htmlFor="percent_goal">
+            {translate("diet.form.percent")}
+          </FieldLabel>
           <Input
             id="percent_goal"
             name="percent_goal"
@@ -78,17 +83,13 @@ export default function DietForm({ onSave, onSuccess }: Props) {
       )}
 
       <div className="space-y-2">
-        <Label htmlFor="observation">
+        <FieldLabel htmlFor="observation" optional>
           {translate("diet.form.observation")}
-        </Label>
+        </FieldLabel>
         <Input id="observation" name="observation" />
       </div>
 
-      {error && (
-        <p role="alert" className="text-sm text-destructive">
-          {error}
-        </p>
-      )}
+      {error && <AlertMessage>{error}</AlertMessage>}
 
       <DialogFooter>
         <DialogClose asChild>
@@ -96,7 +97,7 @@ export default function DietForm({ onSave, onSuccess }: Props) {
             {translate("diet.form.discard")}
           </Button>
         </DialogClose>
-        <Button type="submit" disabled={isPending}>
+        <Button type="submit" isLoading={isPending}>
           {translate("diet.form.save")}
         </Button>
       </DialogFooter>

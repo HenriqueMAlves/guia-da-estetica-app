@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Utensils } from "lucide-react";
 import DietGoalLabel from "@/app/diet/_components/diet-goal-label";
+import EmptyState from "@/components/empty-state";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -46,9 +49,11 @@ export default function DietSummary({ diets }: { diets: DietDetail[] }) {
 
       <CardContent className="space-y-5">
         {!nutrition && (
-          <p className="py-8 text-center text-muted-foreground">
-            {translate("diet.empty")}
-          </p>
+          <EmptyState
+            icon={Utensils}
+            title={translate("diet.empty")}
+            description={translate("diet.emptyHint")}
+          />
         )}
 
         {nutrition && (
@@ -74,15 +79,15 @@ export default function DietSummary({ diets }: { diets: DietDetail[] }) {
             )}
 
             <div className="flex flex-wrap items-end justify-between gap-2">
-              <p className="text-4xl font-semibold">
+              <p className="text-3xl font-semibold">
                 {number.format(nutrition.kcal)}
                 <span className="ml-1 text-sm font-normal text-muted-foreground">
                   {translate("dashboard.diet.kcalPerDay")}
                 </span>
               </p>
-              <span className="rounded-full bg-primary/15 px-3 py-1 text-xs font-medium">
+              <Badge>
                 <DietGoalLabel diet={diet} />
-              </span>
+              </Badge>
             </div>
 
             <MacroBreakdown macros={nutrition.macros} />

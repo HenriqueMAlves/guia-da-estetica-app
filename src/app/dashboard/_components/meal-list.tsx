@@ -21,13 +21,10 @@ export default function MealList({
   }
 
   return (
-    <div className="max-h-64 overflow-y-auto border-t border-foreground/10">
+    <div className="max-h-64 overflow-y-auto border-t">
       {meals.map((meal) => (
-        <details
-          key={meal.id}
-          className="group/meal border-b border-foreground/10 last:border-0"
-        >
-          <summary className="flex cursor-pointer list-none items-center gap-2 py-2.5 hover:bg-primary/10 [&::-webkit-details-marker]:hidden">
+        <details key={meal.id} className="group/meal border-b last:border-0">
+          <summary className="flex list-none items-center gap-2 py-2.5 hover:bg-muted/50 [&::-webkit-details-marker]:hidden">
             <ChevronDown className="size-4 shrink-0 transition-transform group-open/meal:rotate-180" />
             <span className="truncate font-medium">{meal.name}</span>
             <span className="ml-auto shrink-0 text-muted-foreground">

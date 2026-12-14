@@ -31,3 +31,12 @@ export function getNextTrainingDay(workouts: DailyWorkout[], from: Weekday) {
     (weekday) => getDayWorkouts(workouts, weekday).length > 0,
   );
 }
+
+export function sortByWeekday(workouts: DailyWorkout[]) {
+  const position = ({ weekday }: DailyWorkout) => {
+    const index = (WEEK as readonly string[]).indexOf(weekday.toLowerCase());
+    return index === -1 ? WEEK.length : index;
+  };
+
+  return [...workouts].sort((a, b) => position(a) - position(b));
+}

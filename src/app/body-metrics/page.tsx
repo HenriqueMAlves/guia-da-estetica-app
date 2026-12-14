@@ -1,13 +1,18 @@
-import DefaultHeader from "@/components/default-header";
-import { Card } from "@/components/ui/card";
+import type { Metadata } from "next";
+import AlertMessage from "@/components/alert-message";
+import PageShell from "@/components/page-shell";
 import { getTranslations } from "@/i18n/server";
-import { logout } from "../dashboard/actions";
 import AverageSummary from "./_components/average-summary";
 import BodyMetricsForm from "./_components/body-metrics-form";
 import EvolutionCard from "./_components/evolution-card";
 import { getBodyMetricsAverage, getBodyMetricsByUserId } from "./actions";
 
 export const instant = false;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { translate } = await getTranslations();
+  return { title: translate("bodyMetrics.title") };
+}
 
 export default async function BodyMetricsPage() {
   const { translate } = await getTranslations();
@@ -18,21 +23,9 @@ export default async function BodyMetricsPage() {
   const metrics = metricsResponse.data ?? [];
 
   return (
-    <main className="flex min-h-screen flex-col space-y-6 p-6">
-      <header className="flex items-center justify-between">
-        <DefaultHeader
-          logout={logout}
-          logoutPlaceholder={translate("common.logout")}
-          title={translate("bodyMetrics.title")}
-        />
-      </header>
-
+    <PageShell title={translate("bodyMetrics.title")}>
       {metricsResponse.status !== "success" ? (
-        <Card>
-          <p role="alert" className="p-6 text-sm text-destructive">
-            {metricsResponse.message}
-          </p>
-        </Card>
+        <AlertMessage>{metricsResponse.message}</AlertMessage>
       ) : (
         <>
           {metrics.length > 0 && averageResponse.data && (
@@ -42,6 +35,6 @@ export default async function BodyMetricsPage() {
           <EvolutionCard metrics={metrics} />
         </>
       )}
-    </main>
+    </PageShell>
   );
 }

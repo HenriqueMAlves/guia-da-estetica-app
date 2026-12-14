@@ -46,19 +46,25 @@ export default function WeekStrip({
             )}`}
             onClick={() => onSelect(weekday)}
             className={cn(
-              "flex cursor-pointer flex-col items-center gap-1 rounded-lg py-2 ring-1 ring-foreground/10 transition-colors outline-none ring-inset hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring",
-              isToday && "ring-2 ring-primary",
-              isSelected && "bg-primary/20 hover:bg-primary/20",
+              "flex flex-col items-center gap-1 rounded-lg border py-2 transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring",
+              isSelected && "border-brand bg-brand/15 hover:bg-brand/15",
             )}
           >
             <span className="text-xs text-muted-foreground">
               {name.slice(0, 3)}
             </span>
-            <span className="text-lg font-semibold">{dates[i].getDate()}</span>
             <span
               className={cn(
-                "size-2 rounded-full",
-                hasWorkout ? "bg-primary" : "bg-foreground/10",
+                "flex size-8 items-center justify-center rounded-full text-base font-semibold",
+                isToday && "bg-highlight text-highlight-foreground",
+              )}
+            >
+              {dates[i].getDate()}
+            </span>
+            <span
+              className={cn(
+                "size-1.5 rounded-full",
+                hasWorkout ? "bg-brand" : "bg-transparent",
               )}
             />
           </button>

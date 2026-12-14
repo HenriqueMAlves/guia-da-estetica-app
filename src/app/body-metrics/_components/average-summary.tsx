@@ -34,9 +34,9 @@ export default async function AverageSummary({
           const value = average[key];
 
           return (
-            <Card key={key} className="gap-2 px-4">
+            <Card key={key} className="justify-between gap-2 px-4">
               <div className="flex items-center gap-2 text-muted-foreground">
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-brand/15 text-brand">
                   <Icon className="size-4" />
                 </span>
                 {translate(`bodyMetrics.fields.${key}`)}

@@ -24,7 +24,7 @@ export default function EditMealDialog({ meal }: { meal: Meal }) {
         <Button
           variant="ghost"
           size="icon"
-          aria-label={translate("diet.detail.meal.edit")}
+          aria-label={`${translate("common.edit")}: ${meal.name}`}
         >
           <Pencil className="size-4" />
         </Button>

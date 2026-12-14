@@ -1,4 +1,5 @@
-import DefaultHeader from "@/components/default-header";
+import type { Metadata } from "next";
+import PageShell from "@/components/page-shell";
 import { getTranslations } from "@/i18n/server";
 import { getBodyMetricsByUserId } from "../body-metrics/actions";
 import { getDietByUserId } from "../diet/actions";
@@ -9,9 +10,14 @@ import KpiGrid from "./_components/kpi-grid";
 import LoadErrorCard from "./_components/load-error-card";
 import WelcomeBanner from "./_components/welcome-banner";
 import WorkoutWeek from "./_components/workout-week";
-import { getUser, logout } from "./actions";
+import { getUser } from "./actions";
 
 export const instant = false;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { translate } = await getTranslations();
+  return { title: translate("dashboard.title") };
+}
 
 export default async function DashboardPage() {
   const { translate } = await getTranslations();
@@ -23,21 +29,13 @@ export default async function DashboardPage() {
   ]);
 
   return (
-    <main className="flex min-h-screen flex-col space-y-6 p-6">
-      <header className="flex items-center justify-between">
-        <DefaultHeader
-          logout={logout}
-          logoutPlaceholder={translate("common.logout")}
-          title={translate("dashboard.title")}
-        />
-      </header>
-
+    <PageShell title={translate("dashboard.title")}>
       <WelcomeBanner name={user.data?.name.trim().split(" ")[0]} />
 
       <KpiGrid metrics={metrics} workouts={workouts} />
 
-      <div className="grid items-start gap-6 xl:grid-cols-3">
-        <div className="xl:col-span-2">
+      <div className="grid gap-6 xl:grid-cols-3">
+        <div className="min-w-0 *:h-full xl:col-span-2">
           {workouts.status === "success" ? (
             <WorkoutWeek workouts={workouts.data ?? []} />
           ) : (
@@ -57,6 +55,6 @@ export default async function DashboardPage() {
       ) : (
         <LoadErrorCard title={translate("bodyMetrics.chart.title")} />
       )}
-    </main>
+    </PageShell>
   );
 }

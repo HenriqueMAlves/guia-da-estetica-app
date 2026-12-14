@@ -48,7 +48,7 @@ export default function EvolutionOverview({
             <Button
               key={option.key}
               size="sm"
-              variant={option === period ? "default" : "ghost"}
+              variant={option === period ? "secondary" : "ghost"}
               aria-pressed={option === period}
               onClick={() => setPeriod(option)}
             >

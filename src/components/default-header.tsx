@@ -1,28 +1,48 @@
-import SideMenuComponent from "./side-menu-component";
-import { ThemeToggle } from "./theme-toggle";
-import { LanguageSwitcher } from "./language-switcher";
+"use client";
+
+import Link from "next/link";
+import { ArrowLeft, LogOut } from "lucide-react";
+import { logout } from "@/app/dashboard/actions";
+import { useI18n } from "@/i18n/locale-provider";
+import { PreferencesControls } from "./preferences-control";
+import { SideMenu } from "./side-menu";
 import { Button } from "./ui/button";
 
 type Props = {
-  logout: (formData: FormData) => void | Promise<void>;
-  logoutPlaceholder: string;
   title: string;
+  back?: { href: string; label: string };
 };
 
-export default async function DefaultHeader(props: Props) {
+export default function DefaultHeader({ title, back }: Props) {
+  const { translate } = useI18n();
+
   return (
-    <>
-      <SideMenuComponent />
-      <h1 className="text-2xl font-semibold pl-15">{props.title}</h1>
-      <div className="flex items-center gap-2">
-        <ThemeToggle />
-        <LanguageSwitcher />
-        <form action={props.logout}>
-          <Button variant="ghost" type="submit">
-            {props.logoutPlaceholder}
-          </Button>
-        </form>
-      </div>
-    </>
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b bg-background/90 px-4 backdrop-blur sm:px-6">
+      <SideMenu className="-ml-2 lg:hidden" />
+      {back && (
+        <Button asChild variant="ghost" size="icon" className="lg:-ml-2">
+          <Link href={back.href} aria-label={back.label} title={back.label}>
+            <ArrowLeft className="size-5" />
+          </Link>
+        </Button>
+      )}
+      <h1 className="min-w-0 flex-1 truncate text-lg font-semibold tracking-tight sm:text-xl">
+        {title}
+      </h1>
+
+      <PreferencesControls />
+      <form action={logout}>
+        <Button
+          variant="ghost"
+          type="submit"
+          aria-label={translate("common.logout")}
+          title={translate("common.logout")}
+          className="max-sm:size-9 max-sm:px-0"
+        >
+          <LogOut className="size-4" />
+          <span className="max-sm:hidden">{translate("common.logout")}</span>
+        </Button>
+      </form>
+    </header>
   );
 }

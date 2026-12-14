@@ -15,7 +15,7 @@ export default function WelcomeBanner({ name }: { name?: string }) {
   return (
     <section className="flex flex-wrap items-center justify-between gap-4">
       <div className="space-y-1">
-        <h2 className="text-3xl font-semibold tracking-tight">
+        <h2 className="text-2xl font-semibold sm:text-3xl tracking-tight">
           {name
             ? translate("dashboard.welcome", { name })
             : translate("dashboard.welcomeAnonymous")}
@@ -30,8 +30,8 @@ export default function WelcomeBanner({ name }: { name?: string }) {
 
       <div className="flex flex-wrap gap-2">
         <NewWorkoutDialog />
-        <NewDietDialog />
-        <Button asChild>
+        <NewDietDialog variant="outline" />
+        <Button asChild variant="outline">
           <Link href="/body-metrics">
             <Ruler className="size-4" />
             {translate("bodyMetrics.form.title")}
