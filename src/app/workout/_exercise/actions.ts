@@ -13,7 +13,7 @@ import {
   exerciseCreate,
   exerciseDelete,
   exerciseUpdate,
-} from "../../api/exercise/route";
+} from "../../api/exercise/service";
 
 export async function createExercise(
   formData: FormData,

@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { loginPost } from "../api/auth/login/route";
+import { loginPost } from "../api/auth/login/service";
 
 export type LoginState = { error: boolean; email: string } | null;
 

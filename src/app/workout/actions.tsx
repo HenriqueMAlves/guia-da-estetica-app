@@ -14,7 +14,7 @@ import {
   workoutDelete,
   workoutGet,
   workoutUpdate,
-} from "../api/workout/route";
+} from "../api/workout/service";
 
 export async function getWorkoutByUserId(): Promise<
   IStandardApiResponse<DailyWorkout[]>

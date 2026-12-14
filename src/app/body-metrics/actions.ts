@@ -13,7 +13,7 @@ import {
   bodyMetricsCreate,
   bodyMetricsGet,
   bodyMetricsUserAverage,
-} from "../api/body-metrics/route";
+} from "../api/body-metrics/service";
 
 export async function getBodyMetricsByUserId(): Promise<
   IStandardApiResponse<BodyMetrics[]>

@@ -5,7 +5,7 @@ import { z } from "zod";
 import { ApiError, IStandardApiResponse, toErrorResponse } from "@/lib/api";
 import { requireSession } from "@/lib/session";
 import { Meal, mealSchema, mealUpdateSchema } from "@/schema/meal";
-import { mealCreate, mealDelete, mealUpdate } from "../../api/meal/route";
+import { mealCreate, mealDelete, mealUpdate } from "../../api/meal/service";
 
 export async function createMeal(
   dietId: string,

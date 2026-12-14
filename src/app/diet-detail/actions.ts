@@ -4,7 +4,7 @@ import { activeByCreation } from "@/lib/active-items";
 import { ApiError, IStandardApiResponse, toErrorResponse } from "@/lib/api";
 import { requireSession } from "@/lib/session";
 import { DietDetail } from "@/schema/diet";
-import { dietGet } from "../api/diet/route";
+import { dietGet } from "../api/diet/service";
 
 export async function getDietDetail(
   dietId: string,

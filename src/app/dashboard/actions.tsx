@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { ApiError, IStandardApiResponse, toErrorResponse } from "@/lib/api";
 import { requireSession } from "@/lib/session";
 import { User } from "@/schema/user";
-import { userGetById } from "../api/user/route";
+import { userGetById } from "../api/user/service";
 
 export async function getUser(): Promise<IStandardApiResponse<User>> {
   const { token, userId } = await requireSession();

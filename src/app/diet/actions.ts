@@ -5,7 +5,7 @@ import { z } from "zod";
 import { ApiError, IStandardApiResponse, toErrorResponse } from "@/lib/api";
 import { requireSession } from "@/lib/session";
 import { Diet, DietDetail, dietSchema } from "@/schema/diet";
-import { dietCreate, dietDelete, dietGet } from "../api/diet/route";
+import { dietCreate, dietDelete, dietGet } from "../api/diet/service";
 
 export async function getDietByUserId(): Promise<
   IStandardApiResponse<DietDetail[]>
